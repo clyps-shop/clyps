@@ -51,11 +51,11 @@
     assign show_cuff_slot = true
   endif
 
-  assign single_label = block.settings.single_label
+  assign single_label = block.settings.single_label | escape
   if single_label == blank
     assign single_label = 'sections.clyps_bundle_pdp.single_label' | t
   endif
-  assign bundle_title = block.settings.title
+  assign bundle_title = block.settings.title | escape
   if bundle_title == blank
     if role == 'cuff' or show_cuff_slot
       assign bundle_title = 'sections.clyps_bundle_pdp.bundle_title' | t: min: min_clips
@@ -63,7 +63,7 @@
       assign bundle_title = 'sections.clyps_bundle_pdp.bundle_title_no_cuff' | t: min: min_clips
     endif
   endif
-  assign badge = block.settings.badge
+  assign badge = block.settings.badge | escape
   if badge == blank
     assign badge = 'sections.clyps_bundle_pdp.badge' | t
   endif
@@ -111,7 +111,7 @@
         <label class="cbp-opt__head">
           <input type="radio" class="cbp-radio" name="{{ uid }}-mode" value="single"{% unless preselect %} checked{% endunless %}>
           <span class="cbp-opt__text">
-            <span class="cbp-opt__title">{{ single_label | escape }}</span>
+            <span class="cbp-opt__title">{{ single_label }}</span>
           </span>
           <span class="cbp-opt__price">
             <span class="cbp-price__total" data-cbp-single-price>{{ current_variant.price | money }}</span>
@@ -126,12 +126,12 @@
 
       <div class="cbp-opt cbp-opt--bundle{% if preselect %} is-selected{% endif %}" data-cbp-opt="bundle" data-cbp-bundle>
         {%- if block.settings.show_badge -%}
-          <span class="cbp-opt__badge" id="{{ uid }}-badge">{{ badge | escape }}</span>
+          <span class="cbp-opt__badge" id="{{ uid }}-badge">{{ badge }}</span>
         {%- endif -%}
         <label class="cbp-opt__head">
           <input type="radio" class="cbp-radio" name="{{ uid }}-mode" value="bundle"{% if preselect %} checked{% endif %} aria-describedby="{% if block.settings.show_badge %}{{ uid }}-badge {% endif %}{{ uid }}-note">
           <span class="cbp-opt__text">
-            <span class="cbp-opt__title">{{ bundle_title | escape }}</span>
+            <span class="cbp-opt__title">{{ bundle_title }}</span>
             <span class="cbp-opt__sub" id="{{ uid }}-note">
               {%- if clip_discount > 0 -%}
                 {{- 'sections.clyps_bundle_builder.discount_clips' | t: discount: clip_discount, min: min_clips -}}

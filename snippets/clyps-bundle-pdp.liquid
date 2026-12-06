@@ -126,10 +126,10 @@
 
       <div class="cbp-opt cbp-opt--bundle{% if preselect %} is-selected{% endif %}" data-cbp-opt="bundle" data-cbp-bundle>
         {%- if block.settings.show_badge -%}
-          <span class="cbp-opt__badge">{{ badge | escape }}</span>
+          <span class="cbp-opt__badge" id="{{ uid }}-badge">{{ badge | escape }}</span>
         {%- endif -%}
         <label class="cbp-opt__head">
-          <input type="radio" class="cbp-radio" name="{{ uid }}-mode" value="bundle"{% if preselect %} checked{% endif %} aria-describedby="{{ uid }}-note">
+          <input type="radio" class="cbp-radio" name="{{ uid }}-mode" value="bundle"{% if preselect %} checked{% endif %} aria-describedby="{% if block.settings.show_badge %}{{ uid }}-badge {% endif %}{{ uid }}-note">
           <span class="cbp-opt__text">
             <span class="cbp-opt__title">{{ bundle_title | escape }}</span>
             <span class="cbp-opt__sub" id="{{ uid }}-note">

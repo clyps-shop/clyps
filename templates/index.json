@@ -1746,6 +1746,22 @@
       "settings": {
         "include_margins": true
       }
+    },
+    "clyps_snowfall_Xm4qTz": {
+      "type": "clyps-snowfall",
+      "settings": {
+        "enabled": true,
+        "density": 40,
+        "mobile_density": 50,
+        "speed": 100,
+        "foreground": true,
+        "color": "#ffffff",
+        "opacity": 85,
+        "outline": true,
+        "layer": "front",
+        "show_toggle": true,
+        "toggle_position": "left"
+      }
     }
   },
   "order": [
@@ -1765,6 +1781,7 @@
     "newsletter_E6PY48",
     "multicolumn_HrgQkG",
     "slideshow_jQdw8T",
-    "177618200678397642"
+    "177618200678397642",
+    "clyps_snowfall_Xm4qTz"
   ]
 }

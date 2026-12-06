@@ -6669,6 +6669,101 @@
       ]
     },
     {
+      "type": "clyps_bundle_builder",
+      "name": "t:sections.main-product.blocks.clyps_bundle_builder.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.clyps_bundle_builder.info"
+        },
+        {
+          "type": "text",
+          "id": "single_label",
+          "label": "t:sections.main-product.blocks.clyps_bundle_builder.settings.single_label.label",
+          "info": "t:sections.main-product.blocks.clyps_bundle_builder.settings.default_info"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.main-product.blocks.clyps_bundle_builder.settings.title.label",
+          "info": "t:sections.main-product.blocks.clyps_bundle_builder.settings.default_info"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_badge",
+          "default": true,
+          "label": "t:sections.main-product.blocks.clyps_bundle_builder.settings.show_badge.label"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "t:sections.main-product.blocks.clyps_bundle_builder.settings.badge.label",
+          "info": "t:sections.main-product.blocks.clyps_bundle_builder.settings.default_info"
+        },
+        {
+          "type": "checkbox",
+          "id": "preselect_bundle",
+          "default": false,
+          "label": "t:sections.main-product.blocks.clyps_bundle_builder.settings.preselect_bundle.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.main-product.blocks.clyps_bundle_builder.settings.header_products.content"
+        },
+        {
+          "type": "collection",
+          "id": "clip_collection",
+          "label": "t:sections.main-product.blocks.clyps_bundle_builder.settings.clip_collection.label",
+          "info": "t:sections.main-product.blocks.clyps_bundle_builder.settings.clip_collection.info"
+        },
+        {
+          "type": "collection",
+          "id": "cuff_collection",
+          "label": "t:sections.main-product.blocks.clyps_bundle_builder.settings.cuff_collection.label",
+          "info": "t:sections.main-product.blocks.clyps_bundle_builder.settings.cuff_collection.info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.main-product.blocks.clyps_bundle_builder.settings.header_discounts.content"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.clyps_bundle_builder.settings.discounts_info.content"
+        },
+        {
+          "type": "range",
+          "id": "min_clips",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 2,
+          "label": "t:sections.clyps_bundle_builder.settings.min_clips.label"
+        },
+        {
+          "type": "range",
+          "id": "clip_discount",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "unit": "%",
+          "default": 20,
+          "label": "t:sections.clyps_bundle_builder.settings.clip_discount.label"
+        },
+        {
+          "type": "range",
+          "id": "cuff_discount",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "unit": "%",
+          "default": 40,
+          "label": "t:sections.clyps_bundle_builder.settings.cuff_discount.label",
+          "info": "t:sections.main-product.blocks.clyps_bundle_builder.settings.cuff_discount.info"
+        }
+      ]
+    },
+    {
       "type": "clyps_product_siblings",
       "name": "t:sections.main-product.blocks.clyps_product_siblings.name",
       "limit": 1,

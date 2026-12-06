@@ -1,0 +1,27 @@
+{%- comment -%}
+  clyps Bundle Picker
+  Not placed in templates: the product page bundle block (snippets/clyps-bundle-pdp.liquid) loads it on
+  demand via the Section Rendering API, e.g. /collections/ohrclips?section_id=clyps-bundle-picker,
+  so the picker tiles and their prices are only fetched when a shopper opens the picker.
+{%- endcomment -%}
+{%- if collection != blank -%}
+  <div class="cbp-picker" data-cbp-picker>
+    <ul class="cbb-tiles" role="list">
+      {%- for product in collection.products limit: 48 -%}
+        {%- render 'clyps-bundle-option', product: product, role: 'clip' -%}
+      {%- endfor -%}
+    </ul>
+    {%- for product in collection.products limit: 48 -%}
+      {%- render 'clyps-bundle-product-data', product: product -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.clyps_bundle_picker.name",
+  "tag": "div",
+  "class": "section-clyps-bundle-picker",
+  "settings": []
+}
+{% endschema %}

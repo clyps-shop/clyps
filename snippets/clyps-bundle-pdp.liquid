@@ -1,0 +1,257 @@
+{%- comment -%}
+  clyps Bundle Builder (product page block)
+  Lets shoppers choose between "just this product" and a mix & match set: the current product
+  plus ear clips (and an optional ear cuff) picked from a collection. The picker tiles are loaded
+  lazily through the Section Rendering API (sections/clyps-bundle-picker.liquid).
+  All products are added to the cart as separate lines, so the shop's automatic discounts apply.
+  The discount settings only drive the price preview and must match the automatic discounts.
+
+  Accepts:
+  - product: {Object}
+  - block: {Object} main-product block of type clyps_bundle_builder
+  - section: {Object}
+{%- endcomment -%}
+{%- liquid
+  assign clip_collection = block.settings.clip_collection
+  if clip_collection == blank
+    assign clip_collection = collections['ohrclips']
+  endif
+  assign cuff_collection = block.settings.cuff_collection
+  if cuff_collection == blank
+    assign cuff_collection = collections['ear-cuffs']
+  endif
+
+  assign has_clips = false
+  if clip_collection != blank and clip_collection.products_count > 0
+    assign has_clips = true
+  endif
+  assign has_cuffs = false
+  if cuff_collection != blank and cuff_collection.products_count > 0
+    assign has_cuffs = true
+  endif
+
+  assign collection_handles = product.collections | map: 'handle'
+  assign role = ''
+  if has_cuffs and collection_handles contains cuff_collection.handle
+    assign role = 'cuff'
+  elsif has_clips and collection_handles contains clip_collection.handle
+    assign role = 'clip'
+  endif
+  if has_clips == false
+    assign role = ''
+  endif
+
+  assign min_clips = block.settings.min_clips
+  assign clip_discount = block.settings.clip_discount
+  assign cuff_discount = block.settings.cuff_discount
+  assign preselect = block.settings.preselect_bundle
+
+  assign show_cuff_slot = false
+  if role == 'clip' and has_cuffs
+    assign show_cuff_slot = true
+  endif
+
+  assign single_label = block.settings.single_label
+  if single_label == blank
+    assign single_label = 'sections.clyps_bundle_pdp.single_label' | t
+  endif
+  assign bundle_title = block.settings.title
+  if bundle_title == blank
+    if role == 'cuff' or show_cuff_slot
+      assign bundle_title = 'sections.clyps_bundle_pdp.bundle_title' | t: min: min_clips
+    else
+      assign bundle_title = 'sections.clyps_bundle_pdp.bundle_title_no_cuff' | t: min: min_clips
+    endif
+  endif
+  assign badge = block.settings.badge
+  if badge == blank
+    assign badge = 'sections.clyps_bundle_pdp.badge' | t
+  endif
+
+  assign money_format = shop.money_format
+  if settings.currency_code_enable
+    assign money_format = shop.money_with_currency_format
+  endif
+
+  assign current_variant = product.selected_or_first_available_variant
+  assign uid = 'cbp-' | append: block.id
+-%}
+
+{%- if role != blank and current_variant != blank -%}
+  {{ 'clyps-bundle-pdp.css' | asset_url | stylesheet_tag }}
+  <clyps-bundle-pdp
+    class="cbp x-block-clyps-bundle mb-4 md:mb-6 w-full block"
+    {{ block.shopify_attributes }}
+    data-section-id="{{ section.id }}"
+    data-min-clips="{{ min_clips }}"
+    data-clip-discount="{{ clip_discount }}"
+    data-money-format="{{ money_format | escape }}"
+    data-cart-url="{{ routes.cart_url }}"
+    data-cart-add-url="{{ routes.cart_add_url }}"
+    data-clip-url="{{ clip_collection.url }}"
+    {% if has_cuffs %}data-cuff-url="{{ cuff_collection.url }}"{% endif %}
+    data-text-save="{{ 'sections.clyps_bundle_builder.you_save' | t: amount: '[amount]' | escape }}"
+    data-text-save-pct="{{ 'sections.clyps_bundle_pdp.save_pct' | t: discount: clip_discount | escape }}"
+    data-text-select-clips="{{ 'sections.clyps_bundle_pdp.select_clips' | t | escape }}"
+    data-text-added="{{ 'sections.clyps_bundle_builder.added' | t | escape }}"
+    data-text-error="{{ 'sections.clyps_bundle_builder.error' | t | escape }}"
+    data-text-sold-out="{{ 'sections.clyps_bundle_builder.sold_out' | t | escape }}"
+    data-text-change="{{ 'sections.clyps_bundle_pdp.change' | t | escape }}"
+    data-text-remove="{{ 'sections.clyps_bundle_pdp.remove' | t: product: '[product]' | escape }}"
+    data-text-dialog-clip="{{ 'sections.clyps_bundle_pdp.dialog_clip' | t | escape }}"
+    data-text-dialog-cuff="{{ 'sections.clyps_bundle_pdp.dialog_cuff' | t | escape }}"
+    data-text-loading="{{ 'sections.clyps_bundle_pdp.loading' | t | escape }}"
+    data-text-load-error="{{ 'sections.clyps_bundle_pdp.load_error' | t | escape }}"
+    data-text-empty="{{ 'sections.clyps_bundle_pdp.empty' | t | escape }}"
+  >
+    <fieldset class="cbp__options">
+      <legend class="cbp-sr">{{ 'sections.clyps_bundle_pdp.legend' | t }}</legend>
+
+      <div class="cbp-opt{% unless preselect %} is-selected{% endunless %}" data-cbp-opt="single">
+        <label class="cbp-opt__head">
+          <input type="radio" class="cbp-radio" name="{{ uid }}-mode" value="single"{% unless preselect %} checked{% endunless %}>
+          <span class="cbp-opt__text">
+            <span class="cbp-opt__title">{{ single_label | escape }}</span>
+          </span>
+          <span class="cbp-opt__price">
+            <span class="cbp-price__total" data-cbp-single-price>{{ current_variant.price | money }}</span>
+            <s class="cbp-price__compare" data-cbp-single-compare>
+              {%- if current_variant.compare_at_price > current_variant.price -%}
+                {{ current_variant.compare_at_price | money }}
+              {%- endif -%}
+            </s>
+          </span>
+        </label>
+      </div>
+
+      <div class="cbp-opt cbp-opt--bundle{% if preselect %} is-selected{% endif %}" data-cbp-opt="bundle" data-cbp-bundle>
+        {%- if block.settings.show_badge -%}
+          <span class="cbp-opt__badge">{{ badge | escape }}</span>
+        {%- endif -%}
+        <label class="cbp-opt__head">
+          <input type="radio" class="cbp-radio" name="{{ uid }}-mode" value="bundle"{% if preselect %} checked{% endif %} aria-describedby="{{ uid }}-note">
+          <span class="cbp-opt__text">
+            <span class="cbp-opt__title">{{ bundle_title | escape }}</span>
+            <span class="cbp-opt__sub" id="{{ uid }}-note">
+              {%- if clip_discount > 0 -%}
+                {{- 'sections.clyps_bundle_builder.discount_clips' | t: discount: clip_discount, min: min_clips -}}
+              {%- endif -%}
+              {%- if cuff_discount > 0 and has_cuffs -%}
+                {%- if clip_discount > 0 %} · {% endif -%}
+                {{- 'sections.clyps_bundle_builder.discount_cuffs' | t: discount: cuff_discount -}}
+              {%- endif -%}
+            </span>
+          </span>
+          <span class="cbp-opt__price" data-cbp-price>
+            <span class="cbp-sr">{{ 'sections.clyps_bundle_builder.set_price' | t }}</span>
+            <span class="cbp-price__total" data-cbp-total>
+              {%- if clip_discount > 0 -%}
+                <span class="cbp-pill">{{ 'sections.clyps_bundle_pdp.save_pct' | t: discount: clip_discount }}</span>
+              {%- endif -%}
+            </span>
+            <span class="cbp-sr">{{ 'sections.clyps_bundle_builder.regular_price' | t }}</span>
+            <s class="cbp-price__compare" data-cbp-compare></s>
+          </span>
+        </label>
+
+        <div class="cbp-body" data-cbp-body{% unless preselect %} hidden{% endunless %}>
+          <ol class="cbp-items" role="list">
+            {%- capture current_item -%}
+              <li class="cbp-item" data-cbp-item data-role="{{ role }}">
+                <span class="cbp-item__media" aria-hidden="true">
+                  {%- assign current_image = current_variant.featured_image | default: product.featured_image -%}
+                  {%- if current_image != blank -%}
+                    {{
+                      current_image
+                      | image_url: width: 160
+                      | image_tag: widths: '80, 160', sizes: '64px', loading: 'lazy', alt: '', class: 'cbp-item__img'
+                    }}
+                  {%- endif -%}
+                </span>
+                <span class="cbp-item__body">
+                  <span class="cbp-item__title">{{ product.title | escape }}</span>
+                  {%- if product.has_only_default_variant -%}
+                    <input type="hidden" data-cbp-variant data-cbp-current value="{{ current_variant.id }}">
+                  {%- else -%}
+                    <label class="cbp-sr" for="{{ uid }}-current-variant">
+                      {{- 'sections.clyps_bundle_builder.variant_label' | t }}: {{ product.title | escape -}}
+                    </label>
+                    <select id="{{ uid }}-current-variant" class="cbp-select" data-cbp-variant data-cbp-current>
+                      {%- for variant in product.variants -%}
+                        <option
+                          value="{{ variant.id }}"
+                          {% if variant.id == current_variant.id %}selected{% endif %}
+                          {% unless variant.available %}disabled{% endunless %}
+                        >
+                          {{- variant.title | escape -}}
+                          {%- unless variant.available %} – {{ 'sections.clyps_bundle_builder.sold_out' | t }}{% endunless -%}
+                        </option>
+                      {%- endfor -%}
+                    </select>
+                  {%- endif -%}
+                </span>
+              </li>
+            {%- endcapture -%}
+
+            {%- liquid
+              if role == 'clip'
+                echo current_item
+                assign first_slot = 2
+              else
+                assign first_slot = 1
+              endif
+            -%}
+            {%- for i in (first_slot..min_clips) -%}
+              {%- assign slot_label = 'sections.clyps_bundle_builder.slot_clip' | t: number: i -%}
+              {%- render 'clyps-bundle-pdp-slot',
+                role: 'clip',
+                label: slot_label,
+                choose_label: 'sections.clyps_bundle_pdp.choose_clip',
+                uid: uid,
+                index: i
+              -%}
+            {%- endfor -%}
+            {%- if show_cuff_slot -%}
+              {%- assign slot_label = 'sections.clyps_bundle_builder.cuff_tag' | t -%}
+              {%- render 'clyps-bundle-pdp-slot',
+                role: 'cuff',
+                label: slot_label,
+                choose_label: 'sections.clyps_bundle_pdp.choose_cuff',
+                uid: uid,
+                index: 'cuff'
+              -%}
+            {%- endif -%}
+            {%- if role == 'cuff' -%}{{ current_item }}{%- endif -%}
+          </ol>
+          {%- render 'clyps-bundle-product-data', product: product -%}
+          <p class="cbp-saving" data-cbp-saving></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="cbp-actions" data-cbp-actions{% unless preselect %} hidden{% endunless %}>
+      <button
+        type="button"
+        class="cbp-add button button-solid leading-none w-full pt-3 pb-3 md:pt-3.5 md:pb-3.5"
+        data-cbp-add
+        aria-disabled="true"
+      >
+        <span class="button-text">{{ 'sections.clyps_bundle_pdp.add' | t }}</span>
+      </button>
+      <p class="cbp-msg" data-cbp-msg role="status" aria-live="polite"></p>
+    </div>
+
+    <dialog class="cbp-dialog" data-cbp-dialog aria-labelledby="{{ uid }}-dialog-title">
+      <div class="cbp-dialog__head">
+        <h2 class="cbp-dialog__title" id="{{ uid }}-dialog-title" data-cbp-dialog-title></h2>
+        <button type="button" class="cbp-dialog__close" data-cbp-close aria-label="{{ 'sections.clyps_bundle_pdp.close' | t | escape }}">
+          <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/></svg>
+        </button>
+      </div>
+      <div class="cbp-dialog__body" data-cbp-dialog-body></div>
+    </dialog>
+  </clyps-bundle-pdp>
+  <script src="{{ 'clyps-bundle-pdp.js' | asset_url }}" defer></script>
+{%- elsif request.design_mode -%}
+  <p class="cbp-editor-note mb-4 md:mb-6 w-full" {{ block.shopify_attributes }}>{{ 'sections.clyps_bundle_pdp.editor_note' | t }}</p>
+{%- endif -%}

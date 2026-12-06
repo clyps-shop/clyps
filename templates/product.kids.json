@@ -271,6 +271,21 @@
             "siblings_metafield": "custom.clyps_siblings",
             "label_metafield": "custom.clyps_sibling_label"
           }
+        },
+        "clyps_bundle_builder": {
+          "type": "clyps_bundle_builder",
+          "settings": {
+            "single_label": "",
+            "title": "",
+            "show_badge": true,
+            "badge": "",
+            "preselect_bundle": false,
+            "clip_collection": "alle",
+            "cuff_collection": "ear-cuffs",
+            "min_clips": 2,
+            "clip_discount": 20,
+            "cuff_discount": 40
+          }
         }
       },
       "block_order": [
@@ -285,6 +300,7 @@
         "badges_H88bPq",
         "clyps_product_siblings",
         "variant_picker",
+        "clyps_bundle_builder",
         "buy_buttons",
         "payment_methods_HYMPjK",
         "html_wNkUtB",

@@ -14,6 +14,37 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_hhP77Y": {
+          "type": "announcement",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "text": "🎁 Garantierte Lieferung vor Weihnachten bei Bestellung bis 17.12.{count_down}",
+            "text_size": 80,
+            "link": "",
+            "open_new_window": false,
+            "button_label_or_code": "",
+            "button_link": "",
+            "open_new_window_button": false,
+            "button_style": "primary",
+            "textlink_color_light": "rgba(0,0,0,0)",
+            "button_color": "rgba(0,0,0,0)",
+            "button_text_color": "rgba(0,0,0,0)",
+            "textlink_color_dark": "rgba(0,0,0,0)",
+            "button_color_dark": "rgba(0,0,0,0)",
+            "button_text_color_dark": "rgba(0,0,0,0)",
+            "countdown_type": "standard",
+            "countdown_interval": 7,
+            "interval_unit": "day",
+            "timezone": "1",
+            "end_year": 2026,
+            "end_month": "12",
+            "end_day": "17",
+            "end_hour": "1",
+            "end_minute": "0"
+          }
+        },
         "announcement_pHcEef": {
           "type": "announcement",
           "settings": {
@@ -111,6 +142,7 @@
         },
         "announcement_LKNJ3A": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "icon": "percent",
             "another_icon": "",
@@ -205,6 +237,7 @@
         }
       },
       "block_order": [
+        "announcement_hhP77Y",
         "announcement_pHcEef",
         "announcement_B6G6LU",
         "announcement_RPDT6q",

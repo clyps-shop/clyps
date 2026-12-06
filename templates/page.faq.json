@@ -145,6 +145,17 @@
             "row_content": "<p>Die Lieferzeit beträgt 3-5 Werktage. <br/>CLYPS werden per DHL versendet. Sobald sie auf dem Weg zu dir sind, erhältst du eine DHL-Versandbestätigung und kannst deine Sendung verfolgen. </p>"
           }
         },
+        "frequently_asked_question_xmas24": {
+          "type": "frequently_asked_question",
+          "name": "Kommt mein Weihnachtsgeschenk noch rechtzeitig an?",
+          "settings": {
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Kommt mein Weihnachtsgeschenk noch rechtzeitig an?",
+            "row_content": "<p>Ja, wenn du bis zum <strong>15. Dezember</strong> bestellst. Dann ist die Lieferung vor Heiligabend garantiert.</p><p><strong>Und wenn ich später bestelle?</strong><br/>Kein Problem, wir verschicken weiterhin alle Bestellungen wie gewohnt und vieles kommt auch noch pünktlich an. Wegen der Weihnachtsauslastung bei DHL können wir die Zustellung vor dem 24. dann aber nicht mehr garantieren.</p>"
+          }
+        },
         "frequently_asked_question_Y6KzjB": {
           "type": "frequently_asked_question",
           "name": "Wo ist meine Bestellung?",
@@ -352,6 +363,7 @@
         "category_jUVM9r",
         "frequently_asked_question_yN86me",
         "frequently_asked_question_3A4bM9",
+        "frequently_asked_question_xmas24",
         "frequently_asked_question_Y6KzjB",
         "frequently_asked_question_CcCt8F",
         "frequently_asked_question_z6RWYh",

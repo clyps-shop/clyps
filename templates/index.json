@@ -16,7 +16,7 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/banner_clyps.png",
-            "image_mobile": "shopify://shop_images/banner_clyps_Instagram-Post_4_5.png",
+            "image_mobile": "shopify://shop_images/banner_clyps_Instagram-Post_4_5_1.png",
             "image_link": "shopify://collections/all",
             "open_new_window_image": false,
             "overlay_opacity": 0,
@@ -178,7 +178,7 @@
       "settings": {
         "show_hero": true,
         "auto_play": true,
-        "change_slides_speed": 5,
+        "change_slides_speed": 7,
         "pause_hover": true,
         "slider_visual": "bars",
         "show_arrow": true,

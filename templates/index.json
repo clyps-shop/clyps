@@ -12,6 +12,58 @@
     "fe5dccd3-17fd-4fd3-ada9-a0e11305981c": {
       "type": "slideshow",
       "blocks": {
+        "slide_wpWf6w": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/banner_clyps.png",
+            "image_mobile": "shopify://shop_images/clyps1-2_45cb47ca-64ce-4520-98af-5d57df8dd6ec.png",
+            "image_link": "shopify://collections/all",
+            "open_new_window_image": false,
+            "overlay_opacity": 0,
+            "video_url": "",
+            "video_alt_text": "",
+            "show_sound_control": false,
+            "enable_video_autoplay": false,
+            "mobile_video_url": "",
+            "enable_bakground": false,
+            "subheading": "",
+            "subheading_size": 100,
+            "heading": "",
+            "highlight_type": "font_highlight",
+            "heading_size": 170,
+            "heading_tag": "h1",
+            "text": "",
+            "button_label_1": "",
+            "button_link_1": "",
+            "open_new_window_button": false,
+            "show_button_style_1": "primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "open_new_window_button_2": false,
+            "show_button_style_2": "secondary",
+            "content_alignment": "middle-left",
+            "custom_horizontal": 76,
+            "custom_vertical": 50,
+            "alignment": "center",
+            "text_product": "",
+            "list_products": [],
+            "show_rating": false,
+            "open_new_window_product": false,
+            "content_background_color": "#e2d9cc",
+            "color_text": "#fcfbfa",
+            "color_text_mobile": "#4e3919",
+            "color_button": "#fcfbfa",
+            "color_text_button": "#4e3919",
+            "color_button_hover": "#b1a390",
+            "color_text_button_hover": "rgba(0,0,0,0)",
+            "color_button_secondary": "#b1a390",
+            "secondary_button_text": "#ffffff",
+            "colors_text_link": "#fcfbfa",
+            "color_heading_highlight_light": "#fcfbfa",
+            "color_product_card_background": "#fcfbfa",
+            "color_product_card_text": "rgba(0,0,0,0)"
+          }
+        },
         "template--21828924539181__fe5dccd3-17fd-4fd3-ada9-a0e11305981c-slide-1": {
           "type": "slide",
           "settings": {
@@ -117,6 +169,7 @@
         }
       },
       "block_order": [
+        "slide_wpWf6w",
         "template--21828924539181__fe5dccd3-17fd-4fd3-ada9-a0e11305981c-slide-1",
         "slide_qrnJd3"
       ],

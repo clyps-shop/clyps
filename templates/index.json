@@ -145,7 +145,7 @@
             "button_link_2": "",
             "open_new_window_button_2": false,
             "show_button_style_2": "primary",
-            "content_alignment": "top-left",
+            "content_alignment": "bottom-left",
             "custom_horizontal": 50,
             "custom_vertical": 50,
             "alignment": "left",

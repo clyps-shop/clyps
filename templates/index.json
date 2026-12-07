@@ -1751,15 +1751,15 @@
       "type": "clyps-snowfall",
       "settings": {
         "enabled": true,
-        "density": 40,
+        "density": 55,
         "mobile_density": 50,
-        "speed": 100,
+        "speed": 110,
         "foreground": true,
         "color": "#ffffff",
-        "opacity": 85,
-        "outline": true,
+        "opacity": 100,
+        "outline": false,
         "layer": "front",
-        "show_toggle": true,
+        "show_toggle": false,
         "toggle_position": "left"
       }
     }

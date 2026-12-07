@@ -68,7 +68,7 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/clyps1-2.jpg",
-            "image_mobile": "shopify://shop_images/clyps1-2_45cb47ca-64ce-4520-98af-5d57df8dd6ec.png",
+            "image_mobile": "shopify://shop_images/clyps1-2_e8750810-f4b4-4865-842e-10ca4f5fc1cd.png",
             "image_link": "",
             "open_new_window_image": false,
             "overlay_opacity": 0,
@@ -93,10 +93,10 @@
             "button_link_2": "shopify://pages/clip-guide",
             "open_new_window_button_2": false,
             "show_button_style_2": "secondary",
-            "content_alignment": "middle-left",
+            "content_alignment": "bottom-left",
             "custom_horizontal": 76,
             "custom_vertical": 50,
-            "alignment": "center",
+            "alignment": "left",
             "text_product": "",
             "list_products": [],
             "show_rating": false,
@@ -120,6 +120,7 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/IMG_2382.jpg",
+            "image_mobile": "shopify://shop_images/IMG_2405.png",
             "image_link": "",
             "open_new_window_image": false,
             "overlay_opacity": 20,
@@ -194,7 +195,7 @@
         "full_width_mobile": true,
         "adapt_corners_mobile": true,
         "rounded_corner_image_mobile": false,
-        "show_content_below_image": true,
+        "show_content_below_image": false,
         "mobile_height": "natural",
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 0

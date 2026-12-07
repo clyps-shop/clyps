@@ -16,7 +16,7 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/banner_clyps.png",
-            "image_mobile": "shopify://shop_images/clyps1-2_45cb47ca-64ce-4520-98af-5d57df8dd6ec.png",
+            "image_mobile": "shopify://shop_images/banner_clyps.png",
             "image_link": "shopify://collections/all",
             "open_new_window_image": false,
             "overlay_opacity": 0,

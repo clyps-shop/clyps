@@ -11,6 +11,7 @@
 
   var STORAGE_KEY = 'clyps-snowfall-hidden';
   var MOBILE_BREAKPOINT = 750;
+  var SIZE_SCALE = 1.1; // flake size multiplier (1 = original size)
 
   function readHidden() {
     try { return window.localStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { return false; }
@@ -142,15 +143,16 @@
       var h = this.height;
       var flake = { soft: soft, phase: Math.random() * Math.PI * 2 };
       if (soft) {
-        flake.r = 7 + Math.random() * 9;
+        flake.r = (7 + Math.random() * 9) * SIZE_SCALE;
         flake.vy = 42 + Math.random() * 30;
         flake.alpha = 0.28 + Math.random() * 0.22;
         flake.amp = 18 + Math.random() * 22;
         flake.freq = 0.25 + Math.random() * 0.25;
       } else {
         var t = Math.random();
-        flake.r = 1.1 + t * t * 2.1;
-        flake.vy = 16 + flake.r * 10 + Math.random() * 8;
+        var baseR = 1.1 + t * t * 2.1;
+        flake.r = baseR * SIZE_SCALE;
+        flake.vy = 16 + baseR * 10 + Math.random() * 8;
         flake.alpha = 0.55 + Math.random() * 0.4;
         flake.amp = 6 + Math.random() * 16;
         flake.freq = 0.3 + Math.random() * 0.5;

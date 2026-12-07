@@ -1382,6 +1382,9 @@
                                 if settings.product_shipping_insurance != blank and settings.product_shipping_insurance.id == recommendation.id
                                   assign hide_product = true
                                 endif
+                                if recommendation.metafields.custom.excluded_from_recommendation == true
+                                  assign hide_product = true
+                                endif
                                 if hide_product 
                                   continue 
                                 endif

@@ -332,6 +332,69 @@
         "padding_bottom_mobile": 28
       }
     },
+    "clyps_story_bubbles_WMLCBi": {
+      "type": "clyps-story-bubbles",
+      "blocks": {
+        "story_Grht7W": {
+          "type": "story",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link": "",
+            "button_label": ""
+          }
+        },
+        "story_BQa7MV": {
+          "type": "story",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link": "",
+            "button_label": ""
+          }
+        },
+        "story_9wcqzg": {
+          "type": "story",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link": "",
+            "button_label": ""
+          }
+        },
+        "story_mRmpaQ": {
+          "type": "story",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "story_Grht7W",
+        "story_BQa7MV",
+        "story_9wcqzg",
+        "story_mRmpaQ"
+      ],
+      "disabled": true,
+      "name": "t:sections.clyps_story_bubbles.name",
+      "settings": {
+        "heading": "",
+        "show_on_desktop": true,
+        "slide_duration": 5,
+        "bubble_size": 72,
+        "ring_color_1": "#c9a46a",
+        "ring_color_2": "#8a5a44",
+        "background_color_light": "rgba(0,0,0,0)",
+        "background_color_dark": "rgba(0,0,0,0)",
+        "padding_top": 24,
+        "padding_bottom": 24,
+        "padding_top_mobile": 16,
+        "padding_bottom_mobile": 16
+      }
+    },
     "rich_text_TCezyq": {
       "type": "rich-text",
       "blocks": {
@@ -1821,6 +1884,7 @@
   "order": [
     "fe5dccd3-17fd-4fd3-ada9-a0e11305981c",
     "scrolling_banner_FDpXxf",
+    "clyps_story_bubbles_WMLCBi",
     "rich_text_TCezyq",
     "multicolumn_TqNDgc",
     "clyps_bundle_builder_4CkymR",

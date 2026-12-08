@@ -345,6 +345,7 @@
             "text_1": "<p><strong>NEU: Bonnie Ohrclips</strong><br/>Zeitlose Klassiker für jeden Tag: dezent genug fürs Büro, auffällig genug für den Feierabend. Erhältlich in Gold und Silber.</p>",
             "link_1": "shopify://products/bonnie-hoops-ohrclips",
             "button_label_1": "Jetzt entdecken",
+            "video_2": "shopify://files/videos/IMG_7555.MOV",
             "text_2": "<p>CLYPS Bestseller jetzt auch als Ohrstecker. Wir denken an alle.❤️</p>",
             "link_2": "shopify://collections/ohrstecker",
             "button_label_2": "Ohrringe shoppen",
@@ -365,6 +366,7 @@
           "settings": {
             "title": "Sale",
             "instagram_ring": true,
+            "cover_image": "shopify://shop_images/banner_clyps_Instagram-Post_4_5_2.png",
             "text_1": "",
             "link_1": "",
             "button_label_1": "",

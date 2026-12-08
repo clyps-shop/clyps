@@ -183,13 +183,29 @@
   transition: opacity .2s ease;
 }
 .csb-viewer__bottom:not(:has(> :not([hidden]))) { background: none; }
+.csb-slide__caption { display: none; }
 .csb-viewer__text {
+  width: 100%;
+  max-height: 40vh;
   margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   color: #fff;
   font-size: 1rem;
   line-height: 1.4;
   text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+  pointer-events: auto;
+  touch-action: pan-y;
+  scrollbar-width: none;
 }
+.csb-viewer__text::-webkit-scrollbar { display: none; }
+.csb-viewer__text > * { margin: 0; }
+.csb-viewer__text > * + * { margin-top: .5em; }
+.csb-viewer__text strong,
+.csb-viewer__text b { font-weight: 700; }
+.csb-viewer__text a { color: inherit; text-decoration: underline; }
+.csb-viewer__text ul,
+.csb-viewer__text ol { padding-inline-start: 1.25em; text-align: start; }
 .csb-viewer__text[hidden],
 .csb-viewer__cta[hidden] { display: none; }
 .csb-viewer__cta {

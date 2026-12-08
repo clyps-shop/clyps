@@ -346,30 +346,55 @@
             "button_label": ""
           }
         },
-        "story_BQa7MV": {
+        "story_mRmpaQ": {
           "type": "story",
           "settings": {
-            "title": "",
+            "title": "Sale",
+            "instagram_ring": true,
+            "text": "",
+            "link": "",
+            "button_label": ""
+          }
+        },
+        "story_6UBmxL": {
+          "type": "story",
+          "settings": {
+            "title": "How to CLYPS",
             "instagram_ring": false,
             "text": "",
             "link": "",
             "button_label": ""
+          }
+        },
+        "story_BQa7MV": {
+          "type": "story",
+          "settings": {
+            "title": "CLYPS Kids",
+            "instagram_ring": false,
+            "cover_image": "shopify://shop_images/IMG_2405_97d03adc-a9ab-48c0-a040-0fb39db7208c.png",
+            "image_1": "shopify://shop_images/IMG_2402.jpg",
+            "video_2": "shopify://files/videos/IMG_3408.webm",
+            "text": "sssss",
+            "link": "shopify://collections/clyps-kids",
+            "button_label": "Jetzt entdecken"
           }
         },
         "story_9wcqzg": {
           "type": "story",
+          "disabled": true,
           "settings": {
-            "title": "",
+            "title": "Ohrstecker",
             "instagram_ring": false,
             "text": "",
             "link": "",
             "button_label": ""
           }
         },
-        "story_mRmpaQ": {
+        "story_y4iWyf": {
           "type": "story",
+          "disabled": true,
           "settings": {
-            "title": "",
+            "title": "Why CLYPS",
             "instagram_ring": false,
             "text": "",
             "link": "",
@@ -379,11 +404,12 @@
       },
       "block_order": [
         "story_Grht7W",
+        "story_mRmpaQ",
+        "story_6UBmxL",
         "story_BQa7MV",
         "story_9wcqzg",
-        "story_mRmpaQ"
+        "story_y4iWyf"
       ],
-      "disabled": true,
       "name": "t:sections.clyps_story_bubbles.name",
       "settings": {
         "heading": "",

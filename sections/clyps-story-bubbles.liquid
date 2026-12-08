@@ -280,9 +280,14 @@
 {%- if story_count > 0 -%}
   <script>
     (function () {
-      /* "Seen" (gray ring) only lasts for the current page view; remove the list older versions stored. */
+      var seenKey = 'clyps-story-seen';
       try {
-        localStorage.removeItem('clyps-story-seen');
+        var seen = JSON.parse(localStorage.getItem(seenKey) || '[]');
+        if (Array.isArray(seen) && seen.length) {
+          document.querySelectorAll('clyps-story-bubbles [data-story]').forEach(function (item) {
+            if (seen.indexOf(item.getAttribute('data-story')) > -1) item.classList.add('csb__item--seen');
+          });
+        }
       } catch (e) {}
       if (window.clypsStoryBubblesLoad) return;
       var requested = false;

@@ -149,9 +149,19 @@
       {%- liquid
         assign cover = block.settings.cover_image
         assign has_media = false
+        comment
+          Fingerprint of the story content: when slides, texts or links change, the version changes
+          and the ring lights up again for visitors who had already watched the story.
+        endcomment
+        assign fingerprint = block.settings.text | append: '|' | append: block.settings.link | append: '|' | append: block.settings.button_label
         for i in (1..4)
           assign image_key = 'image_' | append: i
           assign video_key = 'video_' | append: i
+          assign text_key = 'text_' | append: i
+          assign link_key = 'link_' | append: i
+          assign label_key = 'button_label_' | append: i
+          assign fingerprint = fingerprint | append: '|' | append: block.settings[image_key].id | append: '|' | append: block.settings[video_key].id
+          assign fingerprint = fingerprint | append: '|' | append: block.settings[text_key] | append: '|' | append: block.settings[link_key] | append: '|' | append: block.settings[label_key]
           if block.settings[video_key] != blank or block.settings[image_key] != blank
             assign has_media = true
           endif
@@ -173,10 +183,12 @@
           assign title = raw_title | escape
         endif
         assign story_count = story_count | plus: 1
+        assign story_version = fingerprint | md5 | slice: 0, 10
       -%}
       <li
         class="csb__item{% if block.settings.instagram_ring %} csb__item--instagram{% endif %}"
         data-story="{{ block.id }}"
+        data-version="{{ story_version }}"
         data-title="{{ title }}"
         {{ block.shopify_attributes }}
       >
@@ -285,7 +297,8 @@
         var seen = JSON.parse(localStorage.getItem(seenKey) || '[]');
         if (Array.isArray(seen) && seen.length) {
           document.querySelectorAll('clyps-story-bubbles [data-story]').forEach(function (item) {
-            if (seen.indexOf(item.getAttribute('data-story')) > -1) item.classList.add('csb__item--seen');
+            var key = item.getAttribute('data-story') + ':' + item.getAttribute('data-version');
+            if (seen.indexOf(key) > -1) item.classList.add('csb__item--seen');
           });
         }
       } catch (e) {}

@@ -83,6 +83,8 @@
     border-radius: 50%;
     background: linear-gradient(45deg, var(--csb-ring-1), var(--csb-ring-2));
   }
+  .csb--ring-instagram .csb__ring,
+  .csb__item--instagram .csb__ring { background: linear-gradient(45deg, #feda75, #fa7e1e 30%, #d62976 60%, #962fbf 85%, #4f5bd5); }
   .csb__item--seen .csb__ring { background: rgba(var(--colors-text), .25); }
   .csb__media {
     box-sizing: border-box;
@@ -123,7 +125,7 @@
 </style>
 
 <clyps-story-bubbles
-  class="csb{% unless show_on_desktop %} csb--mobile-only{% endunless %}"
+  class="csb{% unless show_on_desktop %} csb--mobile-only{% endunless %}{% if section.settings.ring_style == 'instagram' %} csb--ring-instagram{% endif %}"
   data-duration="{{ section.settings.slide_duration }}"
   data-label-dialog="{{ 'sections.clyps_story_bubbles.dialog_label' | t }}"
   data-label-close="{{ 'sections.clyps_story_bubbles.close' | t }}"
@@ -172,7 +174,7 @@
         assign story_count = story_count | plus: 1
       -%}
       <li
-        class="csb__item"
+        class="csb__item{% if block.settings.instagram_ring %} csb__item--instagram{% endif %}"
         data-story="{{ block.id }}"
         data-title="{{ title }}"
         {%- if block.settings.link != blank %}
@@ -359,10 +361,27 @@
       "label": "t:sections.clyps_story_bubbles.settings.bubble_size.label"
     },
     {
+      "type": "select",
+      "id": "ring_style",
+      "default": "custom",
+      "label": "t:sections.clyps_story_bubbles.settings.ring_style.label",
+      "options": [
+        {
+          "value": "custom",
+          "label": "t:sections.clyps_story_bubbles.settings.ring_style.options__custom"
+        },
+        {
+          "value": "instagram",
+          "label": "t:sections.clyps_story_bubbles.settings.ring_style.options__instagram"
+        }
+      ]
+    },
+    {
       "type": "color",
       "id": "ring_color_1",
       "default": "#c9a46a",
-      "label": "t:sections.clyps_story_bubbles.settings.ring_color_1.label"
+      "label": "t:sections.clyps_story_bubbles.settings.ring_color_1.label",
+      "info": "t:sections.clyps_story_bubbles.settings.ring_color_1.info"
     },
     {
       "type": "color",
@@ -436,6 +455,13 @@
           "type": "text",
           "id": "title",
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.title.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "instagram_ring",
+          "default": false,
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.instagram_ring.label",
+          "info": "t:sections.clyps_story_bubbles.blocks.story.settings.instagram_ring.info"
         },
         {
           "type": "image_picker",

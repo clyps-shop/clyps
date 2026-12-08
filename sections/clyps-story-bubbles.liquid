@@ -11,6 +11,7 @@
 {%- liquid
   assign bubble_size = section.settings.bubble_size
   assign bubble_size_2x = bubble_size | times: 2
+  assign bubble_sizes = bubble_size | append: 'px'
   assign show_on_desktop = section.settings.show_on_desktop
   assign story_count = 0
 -%}
@@ -195,7 +196,7 @@
                   | image_url: width: bubble_size_2x
                   | image_tag:
                     widths: '96, 144, 192, 240',
-                    sizes: bubble_size | append: 'px',
+                    sizes: bubble_sizes,
                     loading: 'lazy',
                     alt: '',
                     width: bubble_size,

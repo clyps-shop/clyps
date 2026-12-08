@@ -178,13 +178,6 @@
         class="csb__item{% if block.settings.instagram_ring %} csb__item--instagram{% endif %}"
         data-story="{{ block.id }}"
         data-title="{{ title }}"
-        {%- if block.settings.link != blank %}
-          data-link="{{ block.settings.link | escape }}"
-          data-link-label="{{ block.settings.button_label | strip | escape }}"
-        {%- endif %}
-        {%- if block.settings.text != blank %}
-          data-text="{{ block.settings.text | escape }}"
-        {%- endif %}
         {{ block.shopify_attributes }}
       >
         <button type="button" class="csb__bubble" aria-haspopup="dialog">
@@ -223,9 +216,19 @@
               endif
               assign slide_count = slide_count | plus: 1
               assign slide_alt = slide_image.alt | default: raw_title
+              assign text_key = 'text_' | append: i
+              assign link_key = 'link_' | append: i
+              assign label_key = 'button_label_' | append: i
+              assign slide_text = block.settings[text_key] | strip | default: block.settings.text
+              assign slide_link = block.settings[link_key] | default: block.settings.link
+              assign slide_label = block.settings[label_key] | strip | default: block.settings.button_label
             -%}
+            {%- capture slide_caption -%}
+              {%- if slide_text != blank %} data-text="{{ slide_text | escape }}"{% endif -%}
+              {%- if slide_link != blank %} data-link="{{ slide_link | escape }}" data-link-label="{{ slide_label | strip | escape }}"{% endif -%}
+            {%- endcapture -%}
             {%- if slide_video != blank -%}
-              <div class="csb-slide csb-slide--video">
+              <div class="csb-slide csb-slide--video"{{ slide_caption }}>
                 {{
                   slide_video
                   | video_tag:
@@ -237,7 +240,7 @@
                 }}
               </div>
             {%- else -%}
-              <div class="csb-slide">
+              <div class="csb-slide"{{ slide_caption }}>
                 {{
                   slide_image
                   | image_url: width: 1290
@@ -252,7 +255,11 @@
             {%- endif -%}
           {%- endfor -%}
           {%- if slide_count == 0 -%}
-            <div class="csb-slide csb-slide--placeholder">
+            {%- capture slide_caption -%}
+              {%- if block.settings.text != blank %} data-text="{{ block.settings.text | escape }}"{% endif -%}
+              {%- if block.settings.link != blank %} data-link="{{ block.settings.link | escape }}" data-link-label="{{ block.settings.button_label | strip | escape }}"{% endif -%}
+            {%- endcapture -%}
+            <div class="csb-slide csb-slide--placeholder"{{ slide_caption }}>
               {{ 'lifestyle-1' | placeholder_svg_tag: 'csb-slide__media' }}
             </div>
           {%- endif -%}
@@ -479,6 +486,10 @@
           "content": "t:sections.clyps_story_bubbles.blocks.story.settings.slides_info.content"
         },
         {
+          "type": "header",
+          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.header_slide_1.content"
+        },
+        {
           "type": "image_picker",
           "id": "image_1",
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.image_1.label"
@@ -487,6 +498,25 @@
           "type": "video",
           "id": "video_1",
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.video_1.label"
+        },
+        {
+          "type": "text",
+          "id": "text_1",
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text_n.label"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.link_n.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label_1",
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.button_label_n.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.header_slide_2.content"
         },
         {
           "type": "image_picker",
@@ -499,6 +529,25 @@
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.video_2.label"
         },
         {
+          "type": "text",
+          "id": "text_2",
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text_n.label"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.link_n.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label_2",
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.button_label_n.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.header_slide_3.content"
+        },
+        {
           "type": "image_picker",
           "id": "image_3",
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.image_3.label"
@@ -507,6 +556,25 @@
           "type": "video",
           "id": "video_3",
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.video_3.label"
+        },
+        {
+          "type": "text",
+          "id": "text_3",
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text_n.label"
+        },
+        {
+          "type": "url",
+          "id": "link_3",
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.link_n.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label_3",
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.button_label_n.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.header_slide_4.content"
         },
         {
           "type": "image_picker",
@@ -519,8 +587,27 @@
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.video_4.label"
         },
         {
+          "type": "text",
+          "id": "text_4",
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text_n.label"
+        },
+        {
+          "type": "url",
+          "id": "link_4",
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.link_n.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label_4",
+          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.button_label_n.label"
+        },
+        {
           "type": "header",
           "content": "t:sections.clyps_story_bubbles.blocks.story.settings.header_link.content"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.defaults_info.content"
         },
         {
           "type": "text",
@@ -547,15 +634,27 @@
       "name": "t:sections.clyps_story_bubbles.name",
       "category": "t:categories.storytelling",
       "blocks": [
-        { "type": "story" },
-        { "type": "story" },
-        { "type": "story" },
-        { "type": "story" }
+        {
+          "type": "story"
+        },
+        {
+          "type": "story"
+        },
+        {
+          "type": "story"
+        },
+        {
+          "type": "story"
+        }
       ]
     }
   ],
   "disabled_on": {
-    "groups": ["header", "footer", "aside"]
+    "groups": [
+      "header",
+      "footer",
+      "aside"
+    ]
   }
 }
 {% endschema %}

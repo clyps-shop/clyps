@@ -219,13 +219,17 @@
               assign text_key = 'text_' | append: i
               assign link_key = 'link_' | append: i
               assign label_key = 'button_label_' | append: i
-              assign slide_text = block.settings[text_key] | strip | default: block.settings.text
+              assign slide_text = block.settings[text_key] | default: block.settings.text
               assign slide_link = block.settings[link_key] | default: block.settings.link
               assign slide_label = block.settings[label_key] | strip | default: block.settings.button_label
             -%}
             {%- capture slide_caption -%}
-              {%- if slide_text != blank %} data-text="{{ slide_text | escape }}"{% endif -%}
               {%- if slide_link != blank %} data-link="{{ slide_link | escape }}" data-link-label="{{ slide_label | strip | escape }}"{% endif -%}
+            {%- endcapture -%}
+            {%- capture slide_text_html -%}
+              {%- if slide_text != blank -%}
+                <div class="csb-slide__caption" data-caption hidden>{{ slide_text }}</div>
+              {%- endif -%}
             {%- endcapture -%}
             {%- if slide_video != blank -%}
               <div class="csb-slide csb-slide--video"{{ slide_caption }}>
@@ -238,6 +242,7 @@
                     preload: 'none',
                     class: 'csb-slide__media'
                 }}
+                {{- slide_text_html -}}
               </div>
             {%- else -%}
               <div class="csb-slide"{{ slide_caption }}>
@@ -251,16 +256,19 @@
                     alt: slide_alt,
                     class: 'csb-slide__media'
                 }}
+                {{- slide_text_html -}}
               </div>
             {%- endif -%}
           {%- endfor -%}
           {%- if slide_count == 0 -%}
             {%- capture slide_caption -%}
-              {%- if block.settings.text != blank %} data-text="{{ block.settings.text | escape }}"{% endif -%}
               {%- if block.settings.link != blank %} data-link="{{ block.settings.link | escape }}" data-link-label="{{ block.settings.button_label | strip | escape }}"{% endif -%}
             {%- endcapture -%}
             <div class="csb-slide csb-slide--placeholder"{{ slide_caption }}>
               {{ 'lifestyle-1' | placeholder_svg_tag: 'csb-slide__media' }}
+              {%- if block.settings.text != blank -%}
+                <div class="csb-slide__caption" data-caption hidden>{{ block.settings.text }}</div>
+              {%- endif -%}
             </div>
           {%- endif -%}
         </template>
@@ -500,7 +508,7 @@
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.video_1.label"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "text_1",
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text_n.label"
         },
@@ -529,7 +537,7 @@
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.video_2.label"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "text_2",
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text_n.label"
         },
@@ -558,7 +566,7 @@
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.video_3.label"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "text_3",
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text_n.label"
         },
@@ -587,7 +595,7 @@
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.video_4.label"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "text_4",
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text_n.label"
         },
@@ -610,7 +618,7 @@
           "content": "t:sections.clyps_story_bubbles.blocks.story.settings.defaults_info.content"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "text",
           "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text.label"
         },

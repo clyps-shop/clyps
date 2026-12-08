@@ -107,7 +107,7 @@
           <button type="button" class="csb-viewer__zone csb-viewer__zone--prev" data-prev>${icon('prev')}</button>
           <button type="button" class="csb-viewer__zone csb-viewer__zone--next" data-next>${icon('next')}</button>
           <div class="csb-viewer__bottom" data-chrome data-bottom>
-            <p class="csb-viewer__text" data-text hidden></p>
+            <div class="csb-viewer__text" data-text hidden></div>
             <a class="csb-viewer__cta" data-cta hidden></a>
           </div>
           <p class="csb-viewer__sr" data-live aria-live="polite"></p>
@@ -297,9 +297,11 @@
     /* Text and link button belong to each slide (the section falls back to the story's values). */
     updateCaption(slide) {
       const data = slide ? slide.dataset : {};
-      const text = data.text || '';
-      this.textEl.textContent = text;
-      this.textEl.hidden = !text;
+      /* Rich text from the theme editor is rendered server-side in a hidden element of the slide. */
+      const caption = slide ? slide.querySelector('[data-caption]') : null;
+      this.textEl.replaceChildren(...(caption ? Array.from(caption.childNodes, (node) => node.cloneNode(true)) : []));
+      this.textEl.scrollTop = 0;
+      this.textEl.hidden = !caption;
       const link = data.link || '';
       if (link) {
         this.ctaEl.href = link;

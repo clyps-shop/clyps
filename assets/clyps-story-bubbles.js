@@ -37,14 +37,16 @@
     });
   };
 
-  const markSeen = (id) => {
+  /* Stored as "blockId:version" – a changed story (new version) counts as unseen again. */
+  const markSeen = (id, version) => {
     try {
       const seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]');
-      const list = Array.isArray(seen) ? seen : [];
-      if (list.indexOf(id) === -1) {
-        list.push(id);
-        localStorage.setItem(SEEN_KEY, JSON.stringify(list.slice(-100)));
-      }
+      const key = `${id}:${version || ''}`;
+      const list = (Array.isArray(seen) ? seen : []).filter(
+        (entry) => typeof entry === 'string' && entry.indexOf(`${id}:`) !== 0 && entry !== id
+      );
+      list.push(key);
+      localStorage.setItem(SEEN_KEY, JSON.stringify(list.slice(-100)));
     } catch (e) {
       /* storage unavailable (private mode) – ignore */
     }
@@ -253,7 +255,7 @@
       }
 
       item.classList.add('csb__item--seen');
-      markSeen(item.dataset.story);
+      markSeen(item.dataset.story, item.dataset.version);
       this.showSlide(Math.min(slide, this.slides.length - 1));
     }
 

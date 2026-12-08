@@ -10,7 +10,6 @@
 (() => {
   if (customElements.get('clyps-story-bubbles')) return;
 
-  const SEEN_KEY = 'clyps-story-seen';
   const HOLD_DELAY = 220;
   const SWIPE = 50;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -35,19 +34,6 @@
       link.addEventListener('error', resolve, { once: true });
       setTimeout(resolve, 3000);
     });
-  };
-
-  const markSeen = (id) => {
-    try {
-      const seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]');
-      const list = Array.isArray(seen) ? seen : [];
-      if (list.indexOf(id) === -1) {
-        list.push(id);
-        localStorage.setItem(SEEN_KEY, JSON.stringify(list.slice(-100)));
-      }
-    } catch (e) {
-      /* storage unavailable (private mode) – ignore */
-    }
   };
 
   class ClypsStoryBubbles extends HTMLElement {
@@ -252,8 +238,8 @@
           .replace('[title]', title);
       }
 
+      /* Gray ring for watched stories – only until the page is loaded again. */
       item.classList.add('csb__item--seen');
-      markSeen(item.dataset.story);
       this.showSlide(Math.min(slide, this.slides.length - 1));
     }
 

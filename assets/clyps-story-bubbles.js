@@ -245,18 +245,6 @@
         this.avatarEl.appendChild(img);
       }
 
-      const text = item.dataset.text || '';
-      this.textEl.textContent = text;
-      this.textEl.hidden = !text;
-      const link = item.dataset.link || '';
-      if (link) {
-        this.ctaEl.href = link;
-        this.ctaEl.textContent = item.dataset.linkLabel || this.dataset.labelCta || '';
-      } else {
-        this.ctaEl.removeAttribute('href');
-      }
-      this.ctaEl.hidden = !link;
-
       if (announce) {
         this.liveEl.textContent = (this.dataset.labelStatus || '')
           .replace('[current]', index + 1)
@@ -283,6 +271,7 @@
       this.fills.forEach((fill, i) => this.setFill(fill, i < index ? 1 : 0));
 
       const slide = this.slides[index];
+      this.updateCaption(slide);
       this.video = slide ? slide.querySelector('video') : null;
       this.muteBtn.hidden = !this.video;
       if (this.video) {
@@ -303,6 +292,22 @@
         if (!this.isPaused()) this.playVideo();
       }
       this.updateButtons();
+    }
+
+    /* Text and link button belong to each slide (the section falls back to the story's values). */
+    updateCaption(slide) {
+      const data = slide ? slide.dataset : {};
+      const text = data.text || '';
+      this.textEl.textContent = text;
+      this.textEl.hidden = !text;
+      const link = data.link || '';
+      if (link) {
+        this.ctaEl.href = link;
+        this.ctaEl.textContent = data.linkLabel || this.dataset.labelCta || '';
+      } else {
+        this.ctaEl.removeAttribute('href');
+      }
+      this.ctaEl.hidden = !link;
     }
 
     next() {

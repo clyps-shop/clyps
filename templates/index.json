@@ -338,7 +338,9 @@
         "story_Grht7W": {
           "type": "story",
           "settings": {
-            "title": "",
+            "title": "Neu",
+            "instagram_ring": true,
+            "cover_image": "shopify://shop_images/IMG_2325.jpg",
             "text": "",
             "link": "",
             "button_label": ""
@@ -348,6 +350,7 @@
           "type": "story",
           "settings": {
             "title": "",
+            "instagram_ring": false,
             "text": "",
             "link": "",
             "button_label": ""
@@ -357,6 +360,7 @@
           "type": "story",
           "settings": {
             "title": "",
+            "instagram_ring": false,
             "text": "",
             "link": "",
             "button_label": ""
@@ -366,6 +370,7 @@
           "type": "story",
           "settings": {
             "title": "",
+            "instagram_ring": false,
             "text": "",
             "link": "",
             "button_label": ""
@@ -378,15 +383,15 @@
         "story_9wcqzg",
         "story_mRmpaQ"
       ],
-      "disabled": true,
       "name": "t:sections.clyps_story_bubbles.name",
       "settings": {
         "heading": "",
         "show_on_desktop": true,
         "slide_duration": 5,
         "bubble_size": 72,
-        "ring_color_1": "#c9a46a",
-        "ring_color_2": "#8a5a44",
+        "ring_style": "custom",
+        "ring_color_1": "#CECECE",
+        "ring_color_2": "#6A6A6A",
         "background_color_light": "rgba(0,0,0,0)",
         "background_color_dark": "rgba(0,0,0,0)",
         "padding_top": 24,

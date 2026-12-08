@@ -383,6 +383,7 @@
         "story_9wcqzg",
         "story_mRmpaQ"
       ],
+      "disabled": true,
       "name": "t:sections.clyps_story_bubbles.name",
       "settings": {
         "heading": "",

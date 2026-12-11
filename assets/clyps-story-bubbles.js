@@ -19,8 +19,6 @@
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     pause: '<path d="M9 5v14M15 5v14"/>',
     play: '<path d="M7 5l12 7-12 7z" fill="currentColor"/>',
-    muted: '<path d="M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6"/>',
-    sound: '<path d="M4 9v6h4l5 4V5L8 9zM17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/>',
     prev: '<path d="M15 5l-7 7 7 7"/>',
     bag: '<path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8"/>',
     heart: '<path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/>',
@@ -59,7 +57,6 @@
     connectedCallback() {
       this.duration = Math.max(1, parseFloat(this.dataset.duration) || 5) * 1000;
       this.reasons = new Set();
-      this.muted = true;
       this.isOpen = false;
       this.onClick = (event) => {
         const bubble = event.target.closest('.csb__bubble');
@@ -104,7 +101,6 @@
             <div class="csb-viewer__bar-row">
               <span class="csb-viewer__avatar" data-avatar aria-hidden="true"></span>
               <p class="csb-viewer__title" data-title></p>
-              <button type="button" class="csb-viewer__btn" data-mute hidden></button>
               <button type="button" class="csb-viewer__btn" data-pause></button>
               <button type="button" class="csb-viewer__btn" data-close>${icon('close')}</button>
             </div>
@@ -149,7 +145,6 @@
       this.ctaEl = $('[data-cta]');
       this.liveEl = $('[data-live]');
       this.pauseBtn = $('[data-pause]');
-      this.muteBtn = $('[data-mute]');
       this.closeBtn = $('[data-close]');
       this.closeBtn.setAttribute('aria-label', d.labelClose || '');
       this.bagBtn = $('[data-bag]');
@@ -182,7 +177,6 @@
       $('[data-next]').addEventListener('click', () => this.consumeTap() && this.next());
       this.closeBtn.addEventListener('click', () => this.close());
       this.pauseBtn.addEventListener('click', () => this.togglePause());
-      this.muteBtn.addEventListener('click', () => this.toggleMute());
 
       dialog.addEventListener('cancel', (event) => {
         event.preventDefault();
@@ -329,10 +323,11 @@
       this.updateCaption(slide);
       this.updateActions(slide);
       this.video = slide ? slide.querySelector('video') : null;
-      this.muteBtn.hidden = !this.video;
       if (this.video) {
         const video = this.video;
-        video.muted = this.muted;
+        /* Stories always play muted. */
+        video.muted = true;
+        video.defaultMuted = true;
         video.playsInline = true;
         video.setAttribute('playsinline', '');
         video.preload = 'auto';
@@ -593,7 +588,7 @@
       fill.style.transform = `scaleX(${Math.max(0, Math.min(1, value))})`;
     }
 
-    /* ---------- pause, sound ---------- */
+    /* ---------- pause ---------- */
 
     isPaused() {
       return this.reasons.size > 0;
@@ -615,25 +610,12 @@
       this.setReason('user', !this.reasons.has('user'));
     }
 
-    toggleMute() {
-      this.muted = !this.muted;
-      if (this.video) this.video.muted = this.muted;
-      this.updateButtons();
-    }
-
     playVideo() {
       const video = this.video;
       if (!video) return;
+      video.muted = true;
       const attempt = video.play();
-      if (attempt && attempt.catch) {
-        attempt.catch(() => {
-          if (this.video !== video || video.muted) return;
-          this.muted = true;
-          video.muted = true;
-          this.updateButtons();
-          video.play().catch(() => {});
-        });
-      }
+      if (attempt && attempt.catch) attempt.catch(() => {});
     }
 
     stopVideo() {
@@ -649,8 +631,6 @@
       const userPaused = this.reasons.has('user');
       this.pauseBtn.innerHTML = icon(userPaused ? 'play' : 'pause');
       this.pauseBtn.setAttribute('aria-label', (userPaused ? d.labelPlay : d.labelPause) || '');
-      this.muteBtn.innerHTML = icon(this.muted ? 'muted' : 'sound');
-      this.muteBtn.setAttribute('aria-label', (this.muted ? d.labelUnmute : d.labelMute) || '');
       this.stage.classList.toggle('is-paused', this.isPaused());
     }
 

@@ -163,7 +163,7 @@
     "product_title": "כותרת מוצר לדוגמה",
     "collection_title": "שם האוסף שלך"
   },
-  "products": {
+  "products": {"clyps_ai_label":{"text": "AI", "aria_label": "AI-generated image"},
     "product": {"clyps_siblings":{"label":"Size","sold_out":"sold out"},
       "option_name": "שם אפשרות",
       "description_default": "אזור זה משמש לתיאור פרטי המוצר שלך. ספר ללקוחות על המראה, התחושה והסגנון של המוצר שלך. הוסף פרטים על צבע, חומרים בשימוש, מידות ומקום הייצור.",

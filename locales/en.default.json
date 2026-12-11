@@ -163,7 +163,7 @@
     "product_title": "Example product title",
     "collection_title": "Your collection's name"
   },
-  "products": {
+  "products": {"clyps_ai_label":{"text": "AI", "aria_label": "AI-generated image"},
     "product": {"clyps_siblings":{"label":"Size","sold_out":"sold out"},
       "option_name": "Option name",
       "description_default": "This area is used to describe your product’s details. Tell customers about the look, feel, and style of your product. Add details on color, materials used, sizing, and where it was made.",

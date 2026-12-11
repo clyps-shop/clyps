@@ -163,7 +163,7 @@
     "product_title": "Példa termékcím",
     "collection_title": "Gyűjteményének neve"
   },
-  "products": {
+  "products": {"clyps_ai_label":{"text": "AI", "aria_label": "AI-generated image"},
     "product": {"clyps_siblings":{"label":"Size","sold_out":"sold out"},
       "option_name": "Opció neve",
       "description_default": "Ez a terület a termék részleteinek leírására szolgál. Mondja el az ügyfeleknek a termék megjelenését, tapintását és stílusát. Adja meg a színre, a felhasznált anyagokra, a méretezésre és a gyártási helyre vonatkozó részleteket.",

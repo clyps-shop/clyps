@@ -1,0 +1,26 @@
+{%- comment -%}
+  clyps AI Image Label
+  Small, discreet "AI" badge in the top right corner of a product image. Shown only for
+  images selected in the product metafield custom.clyps_ai_images (list of files).
+
+  Accepts:
+  - media: {Object} product media
+  - product: {Object}
+{%- endcomment -%}
+{%- liquid
+  assign ai_images = product.metafields.custom.clyps_ai_images.value
+  assign is_ai = false
+  if ai_images != blank
+    for ai_image in ai_images
+      if ai_image.id == media.id
+        assign is_ai = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if is_ai -%}
+  <span class="clyps-ai-label" role="img" aria-label="{{ 'products.clyps_ai_label.aria_label' | t | escape }}">
+    <span aria-hidden="true">{{ 'products.clyps_ai_label.text' | t }}</span>
+  </span>
+{%- endif -%}

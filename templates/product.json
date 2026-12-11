@@ -121,6 +121,24 @@
             "position_adapt": false
           }
         },
+        "clyps_product_siblings": {
+          "type": "clyps_product_siblings",
+          "settings": {
+            "heading": "",
+            "siblings_metafield": "custom.clyps_siblings",
+            "label_metafield": "custom.clyps_sibling_label",
+            "caption_metafield": "custom.clyps_sibling_caption"
+          }
+        },
+        "clyps_verschluss_siblings": {
+          "type": "clyps_product_siblings",
+          "settings": {
+            "heading": "Verschluss",
+            "siblings_metafield": "custom.clyps_verschluss_siblings",
+            "label_metafield": "custom.clyps_verschluss_label",
+            "caption_metafield": "custom.clyps_verschluss_caption"
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -128,6 +146,21 @@
             "show_variant_option": true,
             "enable_color_swatches": true,
             "swatch_size": "small"
+          }
+        },
+        "clyps_bundle_builder": {
+          "type": "clyps_bundle_builder",
+          "settings": {
+            "single_label": "",
+            "title": "",
+            "show_badge": true,
+            "badge": "",
+            "preselect_bundle": false,
+            "clip_collection": "alle",
+            "cuff_collection": "ear-cuffs",
+            "min_clips": 2,
+            "clip_discount": 20,
+            "cuff_discount": 40
           }
         },
         "buy_buttons": {
@@ -189,26 +222,11 @@
             "custom_html": "<div class=\"sh-trust\">\n  <div class=\"sh-advantage\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0908/7454/4466/files/64_b58b9c51-ea6b-40c7-b13b-5ee8fa273618.svg?v=1774753284\" />\n    <div class=\"sh-meta_text\">\n      <p class=\"sh-meta_titel\">Kostenloser Versand</p>\n      <p class=\"sh-meta_untertitel\">Ab 70€ Bestellwert</p>\n    </div>\n  </div>\n\n  <div class=\"sh-advantage\">\n    <img src=\"https://cdn.shopify.com/s/files/1/0908/7454/4466/files/65_cdde0dde-a716-423f-982c-ec908e3b9397.svg?v=1774753284\" />\n    <div class=\"sh-meta_text\">\n      <p class=\"sh-meta_titel\">Komfort-Garantie</p>\n      <p class=\"sh-meta_untertitel\">30 Tage testen</p>\n    </div>\n  </div>\n\n</div>\n</div>\n<style>\n  .sh-trust {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 8px;\n    margin-top: 24px;\n  }\n\n  .sh-trust__unten {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 8px;\n    margin-bottom: 0px;\n    width: 100%;\n  }\n\n\n  .sh-advantage {\n    background-color: #f2efeb;\n    color: #4E3919;\n    border-radius: 8px;\n    height: 50px;\n    padding: 10px;\n    flex: 1;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n  }\n\n  .sh-advantage img {\n    width: 30px;\n    height: 35px;\n    margin-right: 6px;\n  }\n\n  .sh-meta_text {\n    display: flex;\n    flex-direction: column;\n  }\n\n  .sh-meta_titel {\n    font-size: 11px;\n    font-weight: bold;\n    margin: 0;\n    line-height: 1;\n  }\n\n  .sh-meta_untertitel {\n    font-size: 10px;\n    margin-top: 4px;\n    margin-bottom: 0;\n    line-height: 1;\n  }\n</style>"
           }
         },
-        "description": {
-          "type": "description",
-          "settings": {
-            "show_in_tab": false,
-            "open_by_default": true,
-            "make_content_center": false,
-            "icon": "none",
-            "another_icon": "",
-            "custom_icon": "",
-            "heading": "Description",
-            "number_of_lines_shown": "none",
-            "read_more_label": "Read more",
-            "see_less_label": "See less"
-          }
-        },
         "complementary_t4FBU8": {
           "type": "complementary",
           "settings": {
             "heading": "Passt gut dazu:",
-            "show_tab": true,
+            "show_tab": false,
             "show_background": false,
             "show_border": true,
             "max_product_show": 3,
@@ -222,6 +240,21 @@
             "add_as_bundle": false,
             "border_color_light": "rgba(0,0,0,0)",
             "border_color_dark": "rgba(0,0,0,0)"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "show_in_tab": false,
+            "open_by_default": true,
+            "make_content_center": false,
+            "icon": "none",
+            "another_icon": "",
+            "custom_icon": "",
+            "heading": "Description",
+            "number_of_lines_shown": "none",
+            "read_more_label": "Read more",
+            "see_less_label": "See less"
           }
         },
         "collapsible-row-0": {
@@ -283,38 +316,6 @@
             "heading": "Produktsicherheit",
             "tab_content": "<p><strong>Hersteller / Importeur:<br/></strong>CLYPS<br/>Julia Artanlar<br/>Wesuweer Straße 48<br/>49733 Haren (Ems)<br/>Deutschland<br/><br/><strong>Kontakt: </strong>info@clyps.shop</p>"
           }
-        },
-        "clyps_product_siblings": {
-          "type": "clyps_product_siblings",
-          "settings": {
-            "heading": "",
-            "siblings_metafield": "custom.clyps_siblings",
-            "label_metafield": "custom.clyps_sibling_label"
-          }
-        },
-        "clyps_bundle_builder": {
-          "type": "clyps_bundle_builder",
-          "settings": {
-            "single_label": "",
-            "title": "",
-            "show_badge": true,
-            "badge": "",
-            "preselect_bundle": false,
-            "clip_collection": "alle",
-            "cuff_collection": "ear-cuffs",
-            "min_clips": 2,
-            "clip_discount": 20,
-            "cuff_discount": 40
-          }
-        },
-        "clyps_verschluss_siblings": {
-          "type": "clyps_product_siblings",
-          "settings": {
-            "heading": "Verschluss",
-            "siblings_metafield": "custom.clyps_verschluss_siblings",
-            "label_metafield": "custom.clyps_verschluss_label",
-            "caption_metafield": "custom.clyps_verschluss_caption"
-          }
         }
       },
       "block_order": [
@@ -331,10 +332,10 @@
         "clyps_verschluss_siblings",
         "variant_picker",
         "clyps_bundle_builder",
-        "complementary_t4FBU8",
         "buy_buttons",
         "payment_methods_HYMPjK",
         "html_wNkUtB",
+        "complementary_t4FBU8",
         "description",
         "collapsible-row-0",
         "collapsible_tab_gUPiNz",
@@ -1098,6 +1099,9 @@
             "show_sample_reviews": false,
             "reviews_selection": "all",
             "products": [],
+            "filter_pinned": false,
+            "filter_featured": false,
+            "filter_custom_tags": "",
             "star_rating": "all",
             "show_review_media": true,
             "display_order": "media_first",

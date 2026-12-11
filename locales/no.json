@@ -163,7 +163,7 @@
     "product_title": "Eksempel produkttittel",
     "collection_title": "Navnet på samlingen din"
   },
-  "products": {
+  "products": {"clyps_ai_label":{"text": "AI", "aria_label": "AI-generated image"},
     "product": {"clyps_siblings":{"label":"Size","sold_out":"sold out"},
       "option_name": "Alternativ navn",
       "description_default": "Dette området brukes til å beskrive produktets detaljer. Fortell kundene om utseendet, følelsen og stilen til produktet ditt. Legg til detaljer om farge, materialer som er brukt, størrelse og hvor det ble laget.",

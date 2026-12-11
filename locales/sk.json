@@ -163,7 +163,7 @@
     "product_title": "Príklad názvu produktu",
     "collection_title": "Názov vašej kolekcie"
   },
-  "products": {
+  "products": {"clyps_ai_label":{"text": "AI", "aria_label": "AI-generated image"},
     "product": {"clyps_siblings":{"label":"Size","sold_out":"sold out"},
       "option_name": "Názov možnosti",
       "description_default": "Táto oblasť slúži na popis detailov vášho produktu. Povedzte zákazníkom o vzhľade, pocite a štýle vášho produktu. Pridajte detaily o farbe, použitých materiáloch, veľkosti a mieste výroby.",

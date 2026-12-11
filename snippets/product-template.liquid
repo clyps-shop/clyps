@@ -419,6 +419,8 @@
                       show_content_center: show_content_center
                     %}
                   </div>
+                {%- when 'clyps_set_bundle' -%}
+                  {% render 'clyps-set-bundle', product: product, block: block, section: section %}
                 {%- when 'clyps_bundle_builder' -%}
                   {% render 'clyps-bundle-pdp',
                     product: product,

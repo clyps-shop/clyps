@@ -306,6 +306,15 @@
             "clip_discount": 20,
             "cuff_discount": 40
           }
+        },
+        "clyps_verschluss_siblings": {
+          "type": "clyps_product_siblings",
+          "settings": {
+            "heading": "Verschluss",
+            "siblings_metafield": "custom.clyps_verschluss_siblings",
+            "label_metafield": "custom.clyps_verschluss_label",
+            "caption_metafield": "custom.clyps_verschluss_caption"
+          }
         }
       },
       "block_order": [
@@ -319,13 +328,14 @@
         "price",
         "badges_H88bPq",
         "clyps_product_siblings",
+        "clyps_verschluss_siblings",
         "variant_picker",
         "clyps_bundle_builder",
+        "complementary_t4FBU8",
         "buy_buttons",
         "payment_methods_HYMPjK",
         "html_wNkUtB",
         "description",
-        "complementary_t4FBU8",
         "collapsible-row-0",
         "collapsible_tab_gUPiNz",
         "collapsible-row-1",

@@ -106,6 +106,15 @@
             "position_adapt": false
           }
         },
+        "clyps_product_siblings": {
+          "type": "clyps_product_siblings",
+          "settings": {
+            "heading": "",
+            "siblings_metafield": "custom.clyps_siblings",
+            "label_metafield": "custom.clyps_sibling_label",
+            "caption_metafield": "custom.clyps_sibling_caption"
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -113,6 +122,20 @@
             "show_variant_option": true,
             "enable_color_swatches": true,
             "swatch_size": "small"
+          }
+        },
+        "clyps_set_bundle": {
+          "type": "clyps_set_bundle",
+          "settings": {
+            "single_label": "Nur die Kette",
+            "set_title": "Set mit [product]",
+            "badge": "Set-Preis",
+            "preselect_bundle": false,
+            "product_1": "stella-ohrclips",
+            "product_2": "estelle-ohrclips",
+            "discount": 20,
+            "saving_text": "Du sparst [percent] % auf das ganze Set.",
+            "add_label": "Set in den Warenkorb"
           }
         },
         "buy_buttons": {
@@ -193,7 +216,7 @@
           "type": "complementary",
           "settings": {
             "heading": "Passt gut dazu:",
-            "show_tab": true,
+            "show_tab": false,
             "show_background": false,
             "show_border": true,
             "max_product_show": 3,
@@ -243,28 +266,6 @@
             "use_secondary_background": false,
             "heading": "Produktsicherheit",
             "tab_content": "<p><strong>Hersteller / Importeur:<br/></strong>CLYPS<br/>Julia Artanlar<br/>Wesuweer Straße 48<br/>49733 Haren (Ems)<br/>Deutschland<br/><br/><strong>Kontakt: </strong>info@clyps.shop</p>"
-          }
-        },
-        "clyps_product_siblings": {
-          "type": "clyps_product_siblings",
-          "settings": {
-            "heading": "",
-            "siblings_metafield": "custom.clyps_siblings",
-            "label_metafield": "custom.clyps_sibling_label"
-          }
-        },
-        "clyps_set_bundle": {
-          "type": "clyps_set_bundle",
-          "settings": {
-            "single_label": "Nur die Kette",
-            "set_title": "Set mit [product]",
-            "badge": "Set-Preis",
-            "preselect_bundle": false,
-            "product_1": "stella-ohrclips",
-            "product_2": "estelle-ohrclips",
-            "discount": 20,
-            "saving_text": "Du sparst [percent] % auf das ganze Set.",
-            "add_label": "Set in den Warenkorb"
           }
         }
       },
@@ -447,6 +448,9 @@
             "show_sample_reviews": false,
             "reviews_selection": "all",
             "products": [],
+            "filter_pinned": false,
+            "filter_featured": false,
+            "filter_custom_tags": "",
             "star_rating": "all",
             "show_review_media": true,
             "display_order": "media_first",

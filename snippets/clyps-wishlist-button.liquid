@@ -1,0 +1,26 @@
+{%- comment -%}
+  clyps: "Add to wishlist" button below the add-to-cart button on the product page.
+  Handled by assets/clyps-wishlist-buttons.js. Renders: product (product).
+{%- endcomment -%}
+{%- if product != blank -%}
+  {%- liquid
+    assign clyps_wish_radius = 'rounded-none'
+    if settings.buttons_type == 'rounded_corners' or settings.buttons_type == 'mixed'
+      assign clyps_wish_radius = 'rounded-md'
+    elsif settings.buttons_type == 'rounded'
+      assign clyps_wish_radius = 'rounded-full'
+    endif
+  -%}
+  <button
+    type="button"
+    class="clyps-pdp-wish {{ clyps_wish_radius }}"
+    data-clyps-wish="{{ product.handle | escape }}"
+    aria-pressed="false"
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+      <path d="M12 20.25S3 15.1 3 8.85A4.85 4.85 0 0 1 12 6.3a4.85 4.85 0 0 1 9 2.55c0 6.25-9 11.4-9 11.4Z"/>
+    </svg>
+    <span class="clyps-pdp-wish__off">{{ 'sections.clyps_wishlist.pdp_add' | t }}</span>
+    <span class="clyps-pdp-wish__on">{{ 'sections.clyps_wishlist.pdp_saved' | t }}</span>
+  </button>
+{%- endif -%}

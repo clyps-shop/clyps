@@ -1060,6 +1060,7 @@
                           </div>
                         {%- endif -%}
                       </div>
+                      {%- render 'clyps-wishlist-button', product: product -%}
                       <script src="{{ 'product-cart.js' | asset_url }}" defer></script>
                     </div>
                     {% if sticky_atc %}

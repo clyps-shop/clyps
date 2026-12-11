@@ -47,6 +47,14 @@
   .cwl-card__msg { margin: 0; font-size: .875rem; }
   .cwl-card__msg:empty { display: none; }
   .cwl a:focus-visible, .cwl button:focus-visible, .cwl select:focus-visible { outline: 2px solid rgb(var(--colors-text)); outline-offset: 2px; }
+  .cwl__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; margin: 0 0 1.5rem; }
+  .cwl__actions[hidden], .cwl__actions [hidden] { display: none; }
+  .cwl__note { margin: -.75rem 0 1.5rem; text-align: center; opacity: .75; }
+  .cwl__note[hidden] { display: none; }
+  .cwl-btn svg { flex: none; margin-inline-end: .5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  button.cwl-btn { background: transparent; font: inherit; font-weight: 600; cursor: pointer; }
+  .cwl-btn--solid, button.cwl-btn--solid { background: rgb(var(--colors-text)); color: rgb(var(--background-color)); }
+  .cwl-card .clyps-card-wish { top: .5rem; right: .5rem; bottom: auto; width: 44px; height: 44px; padding: .75rem; }
   .cwl-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .625rem 1.5rem; border: 1px solid rgb(var(--colors-text)); border-radius: 999px; color: inherit; text-decoration: none; font-weight: 600; }
 </style>
 
@@ -61,10 +69,28 @@
   data-label-error="{{ 'sections.clyps_wishlist.error' | t }}"
   data-label-count-one="{{ 'sections.clyps_wishlist.count_one' | t }}"
   data-label-count-other="{{ 'sections.clyps_wishlist.count_other' | t: count: '[count]' }}"
+  data-label-wish="{{ 'sections.clyps_wishlist.toggle' | t: product: '[product]' }}"
+  data-label-shared-heading="{{ 'sections.clyps_wishlist.shared_heading' | t }}"
+  data-label-shared-empty="{{ 'sections.clyps_wishlist.shared_empty' | t }}"
+  data-label-copied="{{ 'sections.clyps_wishlist.link_copied' | t }}"
+  data-label-saved-all="{{ 'sections.clyps_wishlist.saved_all' | t }}"
+  data-share-title="{{ 'sections.clyps_wishlist.share_title' | t: shop: shop.name }}"
 >
   <h1 class="cwl__heading h2">
     {%- if heading != blank -%}{{ heading | escape }}{%- else -%}{{ 'sections.clyps_wishlist.heading' | t }}{%- endif -%}
   </h1>
+  <p class="cwl__note" data-shared-note hidden>{{ 'sections.clyps_wishlist.shared_note' | t }}</p>
+  <div class="cwl__actions" data-actions hidden>
+    <button type="button" class="cwl-btn" data-share>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      {{- 'sections.clyps_wishlist.share' | t -}}
+    </button>
+    <button type="button" class="cwl-btn cwl-btn--solid" data-save-all hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 20.25S3 15.1 3 8.85A4.85 4.85 0 0 1 12 6.3a4.85 4.85 0 0 1 9 2.55c0 6.25-9 11.4-9 11.4Z"/></svg>
+      {{- 'sections.clyps_wishlist.save_all' | t -}}
+    </button>
+    <a class="cwl-btn" data-own-link href="{{ request.path }}" hidden>{{ 'sections.clyps_wishlist.own_list' | t }}</a>
+  </div>
   <p class="cwl__status" data-status role="status" aria-live="polite"></p>
   <div class="cwl__empty" data-empty hidden>
     <p>{{ 'sections.clyps_wishlist.empty' | t }}</p>
@@ -75,7 +101,6 @@
   <ul class="cwl__grid" role="list" data-grid></ul>
   <noscript><p class="cwl__status">{{ 'sections.clyps_wishlist.noscript' | t }}</p></noscript>
 </clyps-wishlist>
-<script src="{{ 'clyps-commerce.js' | asset_url }}" defer></script>
 <script src="{{ 'clyps-wishlist.js' | asset_url }}" defer></script>
 
 {% schema %}

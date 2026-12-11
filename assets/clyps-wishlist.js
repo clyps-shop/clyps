@@ -1,6 +1,8 @@
 /*
   clyps Wishlist page – renders the products saved with the heart (clyps-commerce.js wishlist)
   from /products/<handle>.js. Products that no longer exist are removed from the list.
+  Sharing: "Share wishlist" creates <page>?items=handle1,handle2. Opened by someone else, that link
+  shows the shared products (read-only) with hearts and "Save all" – their own list is untouched.
 */
 (() => {
   if (customElements.get('clyps-wishlist')) return;
@@ -21,11 +23,27 @@
     return `${url}${url.indexOf('?') > -1 ? '&' : '?'}width=${width}`;
   };
 
+  const HANDLE = /^[\p{L}\p{N}_-]{1,255}$/u;
+  const MAX_SHARED = 50;
+
+  const sharedHandles = () => {
+    const value = new URLSearchParams(window.location.search).get('items');
+    if (value == null) return null;
+    const handles = [];
+    value.split(',').forEach((handle) => {
+      const h = handle.trim().toLowerCase();
+      if (HANDLE.test(h) && handles.indexOf(h) === -1 && handles.length < MAX_SHARED) handles.push(h);
+    });
+    return handles;
+  };
+
   class ClypsWishlist extends HTMLElement {
     connectedCallback() {
       this.grid = this.querySelector('[data-grid]');
       this.empty = this.querySelector('[data-empty]');
       this.status = this.querySelector('[data-status]');
+      this.actions = this.querySelector('[data-actions]');
+      this.shared = sharedHandles();
       this.root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
       if (window.clypsCommerce) this.init();
       else document.addEventListener('clyps:commerce:ready', () => this.init(), { once: true });
@@ -35,14 +53,16 @@
       if (this.ready) return;
       this.ready = true;
       this.commerce = window.clypsCommerce;
+      if (this.shared) this.setupShared();
       this.render();
       this.commerce.wishlist.onChange(() => this.syncRemoved());
+      this.actions.addEventListener('click', (event) => this.onAction(event));
       this.grid.addEventListener('click', (event) => this.onClick(event));
       this.grid.addEventListener('change', (event) => this.onChange(event));
     }
 
     async render() {
-      const handles = this.commerce.wishlist.get();
+      const handles = this.shared || this.commerce.wishlist.get();
       this.grid.replaceChildren();
       this.updateEmpty(handles.length);
       if (!handles.length) return;
@@ -55,7 +75,7 @@
         )
       );
       products.forEach((product, index) => {
-        if (product === null) this.commerce.wishlist.remove(handles[index]); /* deleted or unpublished */
+        if (product === null && !this.shared) this.commerce.wishlist.remove(handles[index]); /* deleted or unpublished */
         else if (product) this.grid.appendChild(this.card(product));
       });
       this.removeAttribute('aria-busy');
@@ -85,10 +105,19 @@
         imageLink.appendChild(img);
       }
 
-      const remove = el('button', 'cwl-card__remove');
+      let remove;
+      if (this.shared) {
+        /* someone else's list: the heart saves to the visitor's own list (clyps-wishlist-buttons.js) */
+        remove = el('button', 'clyps-card-wish button button-disable-effect button--quickview not-icon rounded-full');
+        remove.dataset.clypsWish = product.handle;
+        remove.setAttribute('aria-pressed', String(this.commerce.wishlist.has(product.handle)));
+        remove.setAttribute('aria-label', (d.labelWish || '').replace('[product]', product.title));
+      } else {
+        remove = el('button', 'cwl-card__remove');
+        remove.dataset.remove = '';
+        remove.setAttribute('aria-label', (d.labelRemove || '').replace('[product]', product.title));
+      }
       remove.type = 'button';
-      remove.dataset.remove = '';
-      remove.setAttribute('aria-label', (d.labelRemove || '').replace('[product]', product.title));
       remove.innerHTML = HEART;
 
       const title = el('a', 'cwl-card__title', product.title);
@@ -174,8 +203,44 @@
       }
     }
 
+    setupShared() {
+      const heading = this.querySelector('.cwl__heading');
+      if (heading && this.dataset.labelSharedHeading) heading.textContent = this.dataset.labelSharedHeading;
+      this.querySelector('[data-shared-note]').hidden = false;
+      const emptyText = this.empty.querySelector('p');
+      if (emptyText && this.dataset.labelSharedEmpty) emptyText.textContent = this.dataset.labelSharedEmpty;
+      this.querySelector('[data-share]').hidden = true;
+      this.querySelector('[data-save-all]').hidden = false;
+      this.querySelector('[data-own-link]').hidden = false;
+    }
+
+    async onAction(event) {
+      if (event.target.closest('[data-save-all]')) {
+        Array.from(this.grid.children).forEach((item) => this.commerce.wishlist.add(item.dataset.handle));
+        this.status.textContent = this.dataset.labelSavedAll || '';
+        return;
+      }
+      if (!event.target.closest('[data-share]')) return;
+      const handles = Array.from(this.grid.children, (item) => item.dataset.handle).slice(0, MAX_SHARED);
+      if (!handles.length) return;
+      const url = `${window.location.origin}${window.location.pathname}?items=${handles.map(encodeURIComponent).join(',')}`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: this.dataset.shareTitle || document.title, url });
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+          this.status.textContent = this.dataset.labelCopied || '';
+        } else {
+          window.prompt('', url);
+        }
+      } catch (e) {
+        /* share sheet dismissed */
+      }
+    }
+
     /* Removed in another tab or in a story */
     syncRemoved() {
+      if (this.shared) return;
       const handles = this.commerce.wishlist.get();
       Array.from(this.grid.children).forEach((item) => {
         if (handles.indexOf(item.dataset.handle) === -1) item.remove();
@@ -185,6 +250,7 @@
 
     updateEmpty(count) {
       this.empty.hidden = count > 0;
+      this.actions.hidden = count === 0;
       const label = count === 1 ? this.dataset.labelCountOne : this.dataset.labelCountOther;
       this.status.textContent = count > 0 ? (label || '').replace('[count]', count) : '';
     }

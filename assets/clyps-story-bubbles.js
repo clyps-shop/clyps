@@ -299,15 +299,18 @@
     /* Text and link button belong to each slide (the section falls back to the story's values). */
     updateCaption(slide) {
       const data = slide ? slide.dataset : {};
-      /* Rich text from the theme editor is rendered server-side in a hidden element of the slide. */
-      const caption = slide ? slide.querySelector('[data-caption]') : null;
+      const item = this.items()[this.storyIndex];
+      const story = item ? item.dataset : {};
+      /* Rich text is rendered server-side in hidden elements: the slide's own text, else the story default. */
+      const caption =
+        (slide && slide.querySelector('[data-caption]')) || this.media.querySelector('[data-default-caption]');
       this.textEl.replaceChildren(...(caption ? Array.from(caption.childNodes, (node) => node.cloneNode(true)) : []));
       this.textEl.scrollTop = 0;
       this.textEl.hidden = !caption;
-      const link = data.link || '';
+      const link = data.link || story.link || '';
       if (link) {
         this.ctaEl.href = link;
-        this.ctaEl.textContent = data.linkLabel || this.dataset.labelCta || '';
+        this.ctaEl.textContent = data.linkLabel || story.linkLabel || this.dataset.labelCta || '';
       } else {
         this.ctaEl.removeAttribute('href');
       }

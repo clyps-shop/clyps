@@ -1,0 +1,161 @@
+{%- comment -%}
+  clyps Story – one story bubble of the clyps Story Bubbles section.
+  Private block (underscore prefix): only available inside sections/clyps-story-bubbles.liquid.
+  Its slides are nested _clyps-story-slide blocks, so they can be added, removed and reordered
+  by drag & drop. Slides are rendered into a <template>, so their media only loads in the viewer.
+  - Bubble image: the story's own image, else the first slide image (data-cover-src of the slides).
+  - data-version: fingerprint of the slides and defaults; a changed story lights up again for
+    visitors who had already watched it.
+  - Story text, link and button text are defaults for slides that leave those fields empty.
+{%- endcomment -%}
+{%- capture slides_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- liquid
+  assign slides_html = slides_html | strip
+  assign has_slides = false
+  if slides_html contains 'csb-slide'
+    assign has_slides = true
+  endif
+-%}
+{%- if has_slides or request.design_mode -%}
+  {%- liquid
+    assign bubble_size = section.settings.bubble_size | default: 72
+    assign bubble_size_2x = bubble_size | times: 2
+    assign bubble_sizes = bubble_size | append: 'px'
+    assign cover = block.settings.cover_image
+    assign cover_src = ''
+    if cover == blank and slides_html contains 'data-cover-src="'
+      assign cover_parts = slides_html | split: 'data-cover-src="'
+      assign cover_src = cover_parts[1] | split: '"' | first
+    endif
+
+    assign raw_title = block.settings.title | strip
+    if raw_title == blank
+      assign raw_title = 'sections.clyps_story_bubbles.story_fallback' | t: number: '' | strip
+      assign title = raw_title
+    else
+      assign title = raw_title | escape
+    endif
+
+    assign fingerprint = slides_html | append: '|' | append: block.settings.text | append: '|' | append: block.settings.link | append: '|' | append: block.settings.button_label
+    assign story_version = fingerprint | md5 | slice: 0, 10
+    assign default_label = block.settings.button_label | strip
+  -%}
+  <li
+    class="csb__item{% if block.settings.instagram_ring %} csb__item--instagram{% endif %}"
+    data-story="{{ block.id }}"
+    data-version="{{ story_version }}"
+    data-title="{{ title }}"
+    {%- if block.settings.link != blank %} data-link="{{ block.settings.link | escape }}"{% endif -%}
+    {%- if default_label != blank %} data-link-label="{{ default_label | escape }}"{% endif %}
+    {{ block.shopify_attributes }}
+  >
+    <button type="button" class="csb__bubble" aria-haspopup="dialog">
+      <span class="csb__ring" aria-hidden="true">
+        <span class="csb__media">
+          {%- if cover != blank -%}
+            {{
+              cover
+              | image_url: width: bubble_size_2x
+              | image_tag:
+                widths: '96, 144, 192, 240',
+                sizes: bubble_sizes,
+                loading: 'lazy',
+                alt: '',
+                width: bubble_size,
+                height: bubble_size
+            }}
+          {%- elsif cover_src != blank -%}
+            <img src="{{ cover_src }}" alt="" width="{{ bubble_size }}" height="{{ bubble_size }}" loading="lazy">
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </span>
+      </span>
+      <span class="csb__title">{{ title }}</span>
+      <span class="csb__sr">{{ 'sections.clyps_story_bubbles.open' | t }}</span>
+    </button>
+    <template data-slides>
+      {%- if block.settings.text != blank -%}
+        <div class="csb-slide__caption" data-default-caption hidden>{{ block.settings.text }}</div>
+      {%- endif -%}
+      {%- if has_slides -%}
+        {{ slides_html }}
+      {%- else -%}
+        <div class="csb-slide csb-slide--placeholder">
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'csb-slide__media' }}
+        </div>
+      {%- endif -%}
+    </template>
+  </li>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.clyps_story_bubbles.blocks.story.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_clyps-story-slide"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.clyps_story_bubbles.blocks.story.settings.title.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "instagram_ring",
+      "default": false,
+      "label": "t:sections.clyps_story_bubbles.blocks.story.settings.instagram_ring.label",
+      "info": "t:sections.clyps_story_bubbles.blocks.story.settings.instagram_ring.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "cover_image",
+      "label": "t:sections.clyps_story_bubbles.blocks.story.settings.cover_image.label",
+      "info": "t:sections.clyps_story_bubbles.blocks.story.settings.cover_image.info"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.clyps_story_bubbles.blocks.story.settings.slides_info.content"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.clyps_story_bubbles.blocks.story.settings.header_link.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.clyps_story_bubbles.blocks.story.settings.defaults_info.content"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text.label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.clyps_story_bubbles.blocks.story.settings.link.label",
+      "info": "t:sections.clyps_story_bubbles.blocks.story.settings.link.info"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.clyps_story_bubbles.blocks.story.settings.button_label.label",
+      "info": "t:sections.clyps_story_bubbles.blocks.story.settings.button_label.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.clyps_story_bubbles.blocks.story.name",
+      "blocks": [
+        {
+          "type": "_clyps-story-slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

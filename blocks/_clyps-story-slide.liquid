@@ -1,0 +1,99 @@
+{%- comment -%}
+  clyps Story Slide – one slide (image or video) of a clyps Story.
+  Private block (underscore prefix): only available inside _clyps-story, where slides can be
+  added, removed and reordered by drag & drop in the theme editor.
+  Text, link and button text are optional; empty fields use the story's defaults (handled by the viewer JS).
+  data-cover-src lets the parent story use the first slide image as bubble image.
+{%- endcomment -%}
+{%- liquid
+  assign slide_image = block.settings.image
+  assign slide_video = block.settings.video
+  assign has_media = false
+  if slide_image != blank or slide_video != blank
+    assign has_media = true
+  endif
+  assign cover_src = ''
+  if slide_image != blank
+    assign cover_src = slide_image | image_url: width: 240
+  elsif slide_video != blank and slide_video.preview_image != blank
+    assign cover_src = slide_video.preview_image | image_url: width: 240
+  endif
+  assign slide_label = block.settings.button_label | strip
+-%}
+{%- if has_media or request.design_mode -%}
+  <div
+    class="csb-slide{% if slide_video != blank %} csb-slide--video{% elsif has_media == false %} csb-slide--placeholder{% endif %}"
+    {%- if block.settings.link != blank %} data-link="{{ block.settings.link | escape }}"{% endif -%}
+    {%- if slide_label != blank %} data-link-label="{{ slide_label | escape }}"{% endif -%}
+    {%- if cover_src != blank %} data-cover-src="{{ cover_src }}"{% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- if slide_video != blank -%}
+      {{
+        slide_video
+        | video_tag:
+          image_size: '1080x',
+          playsinline: true,
+          muted: true,
+          preload: 'none',
+          class: 'csb-slide__media'
+      }}
+    {%- elsif slide_image != blank -%}
+      {{
+        slide_image
+        | image_url: width: 1290
+        | image_tag:
+          widths: '375, 540, 750, 828, 1080, 1290',
+          sizes: '(min-width: 768px) calc((100vh - 2rem) * 9 / 16), 100vw',
+          loading: 'lazy',
+          class: 'csb-slide__media'
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'csb-slide__media' }}
+    {%- endif -%}
+    {%- if block.settings.text != blank -%}
+      <div class="csb-slide__caption" data-caption hidden>{{ block.settings.text }}</div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.clyps_story_bubbles.blocks.slide.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.clyps_story_bubbles.blocks.slide.settings.image.label"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.clyps_story_bubbles.blocks.slide.settings.video.label",
+      "info": "t:sections.clyps_story_bubbles.blocks.slide.settings.video.info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.clyps_story_bubbles.blocks.slide.settings.text.label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.clyps_story_bubbles.blocks.slide.settings.link.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.clyps_story_bubbles.blocks.slide.settings.button_label.label",
+      "info": "t:sections.clyps_story_bubbles.blocks.slide.settings.button_label.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.clyps_story_bubbles.blocks.slide.name"
+    }
+  ]
+}
+{% endschema %}

@@ -355,7 +355,7 @@
                   </span>
                 </a>
               {%- endif -%}
-              {%- render 'clyps-header-wishlist', section: section, padding_class: 'pl-3 pr-2.5 pt-2.5 pb-2' -%}
+              {%- render 'clyps-header-wishlist', section: section -%}
               {%- unless settings.hide_cart -%}
                 <div class="header-icon-cart cursor-pointer relative flex items-center">
                   <a 
@@ -593,7 +593,7 @@
               </span>
             </a>
           {%- endif -%}
-          {%- render 'clyps-header-wishlist', section: section, padding_class: 'pl-3 pr-2.5 pt-2.5 pb-2' -%}
+          {%- render 'clyps-header-wishlist', section: section -%}
           {%- unless settings.hide_cart -%}
             <div class="header-icon-cart cursor-pointer relative flex items-center">
               <a 

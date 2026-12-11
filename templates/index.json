@@ -427,10 +427,12 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "image": "shopify://shop_images/IMG_7057.jpg",
-                "products": [],
+                "products": [
+                  "bonnie-hoops-ohrclips"
+                ],
                 "text": "<p><strong>NEU: Bonnie Ohrclips</strong><br/>Zeitlose Klassiker für jeden Tag: dezent genug fürs Büro, auffällig genug für den Feierabend. Erhältlich in Gold und Silber.</p>",
-                "link": "shopify://products/bonnie-hoops-ohrclips",
-                "button_label": "Jetzt entdecken"
+                "link": "",
+                "button_label": ""
               },
               "blocks": {}
             },
@@ -438,10 +440,15 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "video": "shopify://files/videos/IMG_7555.MOV",
-                "products": [],
+                "products": [
+                  "estelle-ohrstecker",
+                  "ines-ohrstecker",
+                  "livia-drops-ohrstecker",
+                  "stella-ohrstecker"
+                ],
                 "text": "<p>CLYPS Bestseller jetzt auch als Ohrstecker.<br/>Wir denken an alle.❤️</p>",
-                "link": "shopify://collections/ohrstecker",
-                "button_label": "Ohrringe shoppen"
+                "link": "",
+                "button_label": ""
               },
               "blocks": {}
             },

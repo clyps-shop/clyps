@@ -1,0 +1,183 @@
+{%- comment -%}
+  clyps Wishlist
+  Shows the products a visitor saved with the heart (e.g. in clyps Story Bubbles). The list is
+  stored in the visitor's browser (localStorage, no account), so the products are loaded with
+  JavaScript (assets/clyps-wishlist.js) from /products/<handle>.js.
+{%- endcomment -%}
+{%- liquid
+  assign money_format = shop.money_format
+  if settings.currency_code_enable
+    assign money_format = shop.money_with_currency_format
+  endif
+  assign heading = section.settings.heading | strip
+-%}
+{%- style -%}
+  #shopify-section-{{ section.id }} .cwl {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+  @media screen and (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .cwl {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<style>
+  .cwl__heading { margin: 0 0 1.5rem; text-align: center; }
+  .cwl__status { margin: 0 0 1rem; text-align: center; }
+  .cwl__status:empty { display: none; }
+  .cwl__empty { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+  .cwl__empty[hidden] { display: none; }
+  .cwl__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 768px) { .cwl__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .cwl__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .cwl-card { position: relative; display: flex; flex-direction: column; gap: .5rem; }
+  .cwl-card__image { display: block; overflow: hidden; border-radius: 8px; aspect-ratio: 1; background: rgba(var(--colors-text), .05); }
+  .cwl-card__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cwl-card__title { color: inherit; font-weight: 600; line-height: 1.3; text-decoration: none; }
+  .cwl-card__title:hover { text-decoration: underline; }
+  .cwl-card__price { margin: 0; }
+  .cwl-card__compare { margin-inline-end: .375rem; opacity: .6; }
+  .cwl-card__select { width: 100%; min-height: 44px; padding: .375rem 2rem .375rem .75rem; border: 1px solid rgba(var(--colors-text), .3); border-radius: 8px; background-color: rgb(var(--background-color)); color: inherit; font: inherit; }
+  .cwl-card__add { width: 100%; min-height: 44px; padding: .5rem 1rem; border: 1px solid rgb(var(--colors-text)); border-radius: 999px; background: rgb(var(--colors-text)); color: rgb(var(--background-color)); font: inherit; font-weight: 600; cursor: pointer; }
+  .cwl-card__add:disabled { opacity: .5; cursor: not-allowed; }
+  .cwl-card__remove { position: absolute; top: .5rem; inset-inline-end: .5rem; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: #1f1f1f; cursor: pointer; }
+  .cwl-card__remove svg { fill: currentColor; }
+  .cwl-card__msg { margin: 0; font-size: .875rem; }
+  .cwl-card__msg:empty { display: none; }
+  .cwl a:focus-visible, .cwl button:focus-visible, .cwl select:focus-visible { outline: 2px solid rgb(var(--colors-text)); outline-offset: 2px; }
+  .cwl__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; margin: 0 0 1.5rem; }
+  .cwl__actions[hidden], .cwl__actions [hidden] { display: none; }
+  .cwl__note { margin: -.75rem 0 1.5rem; text-align: center; opacity: .75; }
+  .cwl__note[hidden] { display: none; }
+  .cwl-btn svg { flex: none; margin-inline-end: .5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  button.cwl-btn { background: transparent; font: inherit; font-weight: 600; cursor: pointer; }
+  .cwl-btn--solid, button.cwl-btn--solid { background: rgb(var(--colors-text)); color: rgb(var(--background-color)); }
+  .cwl-card .clyps-card-wish { top: .5rem; right: .5rem; bottom: auto; width: 44px; height: 44px; padding: .75rem; }
+  .cwl-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .625rem 1.5rem; border: 1px solid rgb(var(--colors-text)); border-radius: 999px; color: inherit; text-decoration: none; font-weight: 600; }
+</style>
+
+<clyps-wishlist
+  class="cwl page-width x-pgw mx-auto block"
+  data-money-format="{{ money_format | escape }}"
+  data-label-add="{{ 'sections.clyps_wishlist.add_to_cart' | t }}"
+  data-label-sold-out="{{ 'sections.clyps_wishlist.sold_out' | t }}"
+  data-label-remove="{{ 'sections.clyps_wishlist.remove' | t: product: '[product]' }}"
+  data-label-variant="{{ 'sections.clyps_wishlist.variant' | t }}"
+  data-label-added="{{ 'sections.clyps_wishlist.added' | t }}"
+  data-label-error="{{ 'sections.clyps_wishlist.error' | t }}"
+  data-label-count-one="{{ 'sections.clyps_wishlist.count_one' | t }}"
+  data-label-count-other="{{ 'sections.clyps_wishlist.count_other' | t: count: '[count]' }}"
+  data-label-wish="{{ 'sections.clyps_wishlist.toggle' | t: product: '[product]' }}"
+  data-label-shared-heading="{{ 'sections.clyps_wishlist.shared_heading' | t }}"
+  data-label-shared-empty="{{ 'sections.clyps_wishlist.shared_empty' | t }}"
+  data-label-copied="{{ 'sections.clyps_wishlist.link_copied' | t }}"
+  data-label-saved-all="{{ 'sections.clyps_wishlist.saved_all' | t }}"
+  data-share-title="{{ 'sections.clyps_wishlist.share_title' | t: shop: shop.name }}"
+>
+  <h1 class="cwl__heading h2">
+    {%- if heading != blank -%}{{ heading | escape }}{%- else -%}{{ 'sections.clyps_wishlist.heading' | t }}{%- endif -%}
+  </h1>
+  <p class="cwl__note" data-shared-note hidden>{{ 'sections.clyps_wishlist.shared_note' | t }}</p>
+  <div class="cwl__actions" data-actions hidden>
+    <button type="button" class="cwl-btn" data-share>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      {{- 'sections.clyps_wishlist.share' | t -}}
+    </button>
+    <button type="button" class="cwl-btn cwl-btn--solid" data-save-all hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 20.25S3 15.1 3 8.85A4.85 4.85 0 0 1 12 6.3a4.85 4.85 0 0 1 9 2.55c0 6.25-9 11.4-9 11.4Z"/></svg>
+      {{- 'sections.clyps_wishlist.save_all' | t -}}
+    </button>
+    <a class="cwl-btn" data-own-link href="{{ request.path }}" hidden>{{ 'sections.clyps_wishlist.own_list' | t }}</a>
+  </div>
+  <p class="cwl__status" data-status role="status" aria-live="polite"></p>
+  <div class="cwl__empty" data-empty hidden>
+    <p>{{ 'sections.clyps_wishlist.empty' | t }}</p>
+    <a class="cwl-btn" href="{{ section.settings.continue_url | default: routes.all_products_collection_url }}">
+      {{- 'sections.clyps_wishlist.continue' | t -}}
+    </a>
+  </div>
+  <ul class="cwl__grid" role="list" data-grid></ul>
+  <noscript><p class="cwl__status">{{ 'sections.clyps_wishlist.noscript' | t }}</p></noscript>
+</clyps-wishlist>
+<script src="{{ 'clyps-wishlist.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.clyps_wishlist.name",
+  "tag": "section",
+  "class": "section-clyps-wishlist",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.clyps_wishlist.settings.intro.content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.clyps_wishlist.settings.heading.label",
+      "info": "t:sections.clyps_wishlist.settings.heading.info"
+    },
+    {
+      "type": "url",
+      "id": "continue_url",
+      "label": "t:sections.clyps_wishlist.settings.continue_url.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.clyps_wishlist.settings.header_spacing.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "t:sections.clyps_story_bubbles.settings.padding_top.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "label": "t:sections.clyps_story_bubbles.settings.padding_bottom.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32,
+      "label": "t:sections.clyps_story_bubbles.settings.padding_top_mobile.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32,
+      "label": "t:sections.clyps_story_bubbles.settings.padding_bottom_mobile.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.clyps_wishlist.name",
+      "category": "t:categories.storytelling"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["page"]
+  }
+}
+{% endschema %}

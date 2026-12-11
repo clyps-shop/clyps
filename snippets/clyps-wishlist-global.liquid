@@ -1,0 +1,99 @@
+{%- comment -%}
+  clyps: wishlist hearts on cards and product pages (styles, labels, scripts). Rendered once in
+  layout/theme.liquid. The wishlist page URL: page with the handle "wunschliste" or "wishlist";
+  the script prefers the header heart's link if the header uses another page.
+{%- endcomment -%}
+{%- liquid
+  assign clyps_wl_url = pages['wunschliste'].url
+  if clyps_wl_url == blank
+    assign clyps_wl_url = pages['wishlist'].url
+  endif
+-%}
+<style>
+  .clyps-card-wish {
+    position: absolute;
+    z-index: 16;
+    right: .5rem;
+    bottom: .5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: .5rem;
+    cursor: pointer;
+  }
+  .clyps-card-wish--lift { bottom: 2.75rem; }
+  .clyps-card-wish svg,
+  .clyps-pdp-wish svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; }
+  .clyps-card-wish[aria-pressed="true"] svg,
+  .clyps-pdp-wish[aria-pressed="true"] svg { fill: currentColor; }
+  .clyps-card-wish:focus-visible,
+  .clyps-pdp-wish:focus-visible { outline: 2px solid rgb(var(--colors-text)); outline-offset: 2px; }
+  @media (max-width: 1023px) {
+    /* mobile: the heart replaces the quick-view magnifier */
+    .card-product .button-quickview-icon { display: none !important; }
+  }
+  @media (min-width: 768px) {
+    .clyps-card-wish { width: 2.5rem; height: 2.5rem; padding: .625rem; }
+    .clyps-card-wish svg { width: 20px; height: 20px; }
+    .clyps-card-wish--lift { bottom: 3rem; }
+  }
+  @media (min-width: 1024px) {
+    /* desktop: bottom right; the hover add-to-cart bar leaves room for it */
+    .clyps-card-wish, .clyps-card-wish--lift { right: 1rem; bottom: 1rem; }
+    .card-product:has(.clyps-card-wish) .quick-view-container { padding-right: 3.5rem; }
+  }
+  .clyps-pdp-wish {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 100%;
+    min-height: 44px;
+    margin-top: .75rem;
+    font-size: .875rem;
+    padding: .625rem 1rem;
+    border: 1px solid rgba(var(--colors-text), .3);
+    background: transparent;
+    color: rgb(var(--colors-text));
+    font: inherit;
+    cursor: pointer;
+    transition: border-color .2s ease;
+  }
+  .clyps-pdp-wish:hover { border-color: rgb(var(--colors-text)); }
+  .clyps-pdp-wish__on, .clyps-pdp-wish[aria-pressed="true"] .clyps-pdp-wish__off { display: none; }
+  .clyps-pdp-wish[aria-pressed="true"] .clyps-pdp-wish__on { display: inline; }
+  .clyps-wish-toast {
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 6rem);
+    width: max-content;
+    max-width: calc(100% - 7rem);
+    padding: .75rem 1.25rem;
+    border-radius: 1.25rem;
+    background: rgba(31, 31, 31, .92);
+    color: #fff;
+    font-size: .875rem;
+    line-height: 1.3;
+    text-align: center;
+    transform: translate(-50%, 0);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .2);
+  }
+  .clyps-wish-toast[hidden] { display: none; }
+  .clyps-wish-toast a { color: inherit; font-weight: 600; text-decoration: underline; margin-inline-start: .375rem; }
+</style>
+<div
+  class="clyps-wish-toast"
+  data-clyps-wish-toast
+  role="status"
+  aria-live="polite"
+  hidden
+  data-url="{{ clyps_wl_url }}"
+  data-label-added="{{ 'sections.clyps_story_bubbles.wishlist_added' | t }}"
+  data-label-removed="{{ 'sections.clyps_story_bubbles.wishlist_removed' | t }}"
+  data-label-view="{{ 'sections.clyps_story_bubbles.wishlist_view' | t }}"
+></div>
+<script src="{{ 'clyps-commerce.js' | asset_url }}" defer></script>
+<script src="{{ 'clyps-wishlist-buttons.js' | asset_url }}" defer></script>

@@ -3,17 +3,15 @@
   Round story bubbles (Instagram style) in a horizontally scrollable row. Tapping a bubble opens a
   full-screen story viewer (assets/clyps-story-bubbles.js + .css) with progress bars, tap zones,
   swipe gestures, pause and an optional link button.
-  - Every block is one story with up to four slides (image or video).
+  - Every block is a story (blocks/_clyps-story.liquid) with any number of slides
+    (blocks/_clyps-story-slide.liquid) that can be reordered by drag & drop.
   - Slide media sits in <template> elements, so images and videos only load inside the viewer.
   - Viewer JS and CSS are fetched on first interaction with a bubble (hover, focus, touch, click);
     nothing is loaded while the section is hidden (e.g. on desktop with "Show on desktop" off).
 {%- endcomment -%}
 {%- liquid
   assign bubble_size = section.settings.bubble_size
-  assign bubble_size_2x = bubble_size | times: 2
-  assign bubble_sizes = bubble_size | append: 'px'
   assign show_on_desktop = section.settings.show_on_desktop
-  assign story_count = 0
 -%}
 
 {%- style -%}
@@ -125,6 +123,7 @@
   }
 </style>
 
+{%- capture stories_html -%}{% content_for 'blocks' %}{%- endcapture -%}
 <clyps-story-bubbles
   class="csb{% unless show_on_desktop %} csb--mobile-only{% endunless %}{% if section.settings.ring_style == 'instagram' %} csb--ring-instagram{% endif %}"
   data-duration="{{ section.settings.slide_duration }}"
@@ -132,12 +131,24 @@
   data-label-close="{{ 'sections.clyps_story_bubbles.close' | t }}"
   data-label-pause="{{ 'sections.clyps_story_bubbles.pause' | t }}"
   data-label-play="{{ 'sections.clyps_story_bubbles.play' | t }}"
-  data-label-mute="{{ 'sections.clyps_story_bubbles.mute' | t }}"
-  data-label-unmute="{{ 'sections.clyps_story_bubbles.unmute' | t }}"
   data-label-prev="{{ 'sections.clyps_story_bubbles.previous' | t }}"
   data-label-next="{{ 'sections.clyps_story_bubbles.next' | t }}"
   data-label-status="{{ 'sections.clyps_story_bubbles.status' | t: current: '[current]', total: '[total]', title: '[title]' }}"
   data-label-cta="{{ 'sections.clyps_story_bubbles.cta_default' | t }}"
+  data-label-products="{{ 'sections.clyps_story_bubbles.products_open' | t: count: '[count]' }}"
+  data-label-products-title="{{ 'sections.clyps_story_bubbles.products_title' | t }}"
+  data-label-products-close="{{ 'sections.clyps_story_bubbles.products_close' | t }}"
+  data-label-added="{{ 'sections.clyps_story_bubbles.added' | t }}"
+  data-label-cart="{{ 'sections.clyps_story_bubbles.view_cart' | t }}"
+  data-label-error="{{ 'sections.clyps_story_bubbles.cart_error' | t }}"
+  data-label-wish-slide="{{ 'sections.clyps_story_bubbles.wishlist_slide' | t }}"
+  data-label-wish-added="{{ 'sections.clyps_story_bubbles.wishlist_added' | t }}"
+  data-label-wish-removed="{{ 'sections.clyps_story_bubbles.wishlist_removed' | t }}"
+  data-label-wish-view="{{ 'sections.clyps_story_bubbles.wishlist_view' | t }}"
+  data-label-share="{{ 'sections.clyps_story_bubbles.share' | t }}"
+  data-label-copied="{{ 'sections.clyps_story_bubbles.link_copied' | t }}"
+  data-cart-url="{{ routes.cart_url }}"
+  {%- if section.settings.wishlist_page != blank %} data-wishlist-url="{{ section.settings.wishlist_page.url }}"{% endif %}
 >
   {%- if section.settings.heading != blank -%}
     <div class="page-width x-pgw mx-auto">
@@ -145,151 +156,11 @@
     </div>
   {%- endif -%}
   <ul class="csb__list" role="list">
-    {%- for block in section.blocks -%}
-      {%- liquid
-        assign cover = block.settings.cover_image
-        assign has_media = false
-        comment
-          Fingerprint of the story content: when slides, texts or links change, the version changes
-          and the ring lights up again for visitors who had already watched the story.
-        endcomment
-        assign fingerprint = block.settings.text | append: '|' | append: block.settings.link | append: '|' | append: block.settings.button_label
-        for i in (1..4)
-          assign image_key = 'image_' | append: i
-          assign video_key = 'video_' | append: i
-          assign text_key = 'text_' | append: i
-          assign link_key = 'link_' | append: i
-          assign label_key = 'button_label_' | append: i
-          assign fingerprint = fingerprint | append: '|' | append: block.settings[image_key].id | append: '|' | append: block.settings[video_key].id
-          assign fingerprint = fingerprint | append: '|' | append: block.settings[text_key] | append: '|' | append: block.settings[link_key] | append: '|' | append: block.settings[label_key]
-          if block.settings[video_key] != blank or block.settings[image_key] != blank
-            assign has_media = true
-          endif
-          if cover == blank and block.settings[image_key] != blank
-            assign cover = block.settings[image_key]
-          endif
-          if cover == blank and block.settings[video_key] != blank
-            assign cover = block.settings[video_key].preview_image
-          endif
-        endfor
-        if has_media == false and request.design_mode == false
-          continue
-        endif
-        assign raw_title = block.settings.title | strip
-        if raw_title == blank
-          assign raw_title = 'sections.clyps_story_bubbles.story_fallback' | t: number: forloop.index
-          assign title = raw_title
-        else
-          assign title = raw_title | escape
-        endif
-        assign story_count = story_count | plus: 1
-        assign story_version = fingerprint | md5 | slice: 0, 10
-      -%}
-      <li
-        class="csb__item{% if block.settings.instagram_ring %} csb__item--instagram{% endif %}"
-        data-story="{{ block.id }}"
-        data-version="{{ story_version }}"
-        data-title="{{ title }}"
-        {{ block.shopify_attributes }}
-      >
-        <button type="button" class="csb__bubble" aria-haspopup="dialog">
-          <span class="csb__ring" aria-hidden="true">
-            <span class="csb__media">
-              {%- if cover != blank -%}
-                {{
-                  cover
-                  | image_url: width: bubble_size_2x
-                  | image_tag:
-                    widths: '96, 144, 192, 240',
-                    sizes: bubble_sizes,
-                    loading: 'lazy',
-                    alt: '',
-                    width: bubble_size,
-                    height: bubble_size
-                }}
-              {%- else -%}
-                {{ 'lifestyle-1' | placeholder_svg_tag }}
-              {%- endif -%}
-            </span>
-          </span>
-          <span class="csb__title">{{ title }}</span>
-          <span class="csb__sr">{{ 'sections.clyps_story_bubbles.open' | t }}</span>
-        </button>
-        <template data-slides>
-          {%- assign slide_count = 0 -%}
-          {%- for i in (1..4) -%}
-            {%- liquid
-              assign image_key = 'image_' | append: i
-              assign video_key = 'video_' | append: i
-              assign slide_image = block.settings[image_key]
-              assign slide_video = block.settings[video_key]
-              if slide_image == blank and slide_video == blank
-                continue
-              endif
-              assign slide_count = slide_count | plus: 1
-              assign slide_alt = slide_image.alt | default: raw_title
-              assign text_key = 'text_' | append: i
-              assign link_key = 'link_' | append: i
-              assign label_key = 'button_label_' | append: i
-              assign slide_text = block.settings[text_key] | default: block.settings.text
-              assign slide_link = block.settings[link_key] | default: block.settings.link
-              assign slide_label = block.settings[label_key] | strip | default: block.settings.button_label
-            -%}
-            {%- capture slide_caption -%}
-              {%- if slide_link != blank %} data-link="{{ slide_link | escape }}" data-link-label="{{ slide_label | strip | escape }}"{% endif -%}
-            {%- endcapture -%}
-            {%- capture slide_text_html -%}
-              {%- if slide_text != blank -%}
-                <div class="csb-slide__caption" data-caption hidden>{{ slide_text }}</div>
-              {%- endif -%}
-            {%- endcapture -%}
-            {%- if slide_video != blank -%}
-              <div class="csb-slide csb-slide--video"{{ slide_caption }}>
-                {{
-                  slide_video
-                  | video_tag:
-                    image_size: '1080x',
-                    playsinline: true,
-                    muted: true,
-                    preload: 'none',
-                    class: 'csb-slide__media'
-                }}
-                {{- slide_text_html -}}
-              </div>
-            {%- else -%}
-              <div class="csb-slide"{{ slide_caption }}>
-                {{
-                  slide_image
-                  | image_url: width: 1290
-                  | image_tag:
-                    widths: '375, 540, 750, 828, 1080, 1290',
-                    sizes: '(min-width: 768px) calc((100vh - 2rem) * 9 / 16), 100vw',
-                    loading: 'lazy',
-                    alt: slide_alt,
-                    class: 'csb-slide__media'
-                }}
-                {{- slide_text_html -}}
-              </div>
-            {%- endif -%}
-          {%- endfor -%}
-          {%- if slide_count == 0 -%}
-            {%- capture slide_caption -%}
-              {%- if block.settings.link != blank %} data-link="{{ block.settings.link | escape }}" data-link-label="{{ block.settings.button_label | strip | escape }}"{% endif -%}
-            {%- endcapture -%}
-            <div class="csb-slide csb-slide--placeholder"{{ slide_caption }}>
-              {{ 'lifestyle-1' | placeholder_svg_tag: 'csb-slide__media' }}
-              {%- if block.settings.text != blank -%}
-                <div class="csb-slide__caption" data-caption hidden>{{ block.settings.text }}</div>
-              {%- endif -%}
-            </div>
-          {%- endif -%}
-        </template>
-      </li>
-    {%- endfor -%}
+    {{- stories_html -}}
   </ul>
 </clyps-story-bubbles>
 
-{%- if story_count > 0 -%}
+{%- if stories_html contains 'data-story' -%}
   <script>
     (function () {
       var seenKey = 'clyps-story-seen';
@@ -304,6 +175,12 @@
       } catch (e) {}
       if (window.clypsStoryBubblesLoad) return;
       var requested = false;
+      function addScript(src) {
+        var script = document.createElement('script');
+        script.src = src;
+        script.async = false;
+        document.head.appendChild(script);
+      }
       function load() {
         if (requested) return;
         requested = true;
@@ -312,10 +189,8 @@
         link.href = {{ 'clyps-story-bubbles.css' | asset_url | json }};
         link.setAttribute('data-csb-css', '');
         document.head.appendChild(link);
-        var script = document.createElement('script');
-        script.src = {{ 'clyps-story-bubbles.js' | asset_url | json }};
-        script.defer = true;
-        document.head.appendChild(script);
+        if (!window.clypsCommerce) addScript({{ 'clyps-commerce.js' | asset_url | json }});
+        addScript({{ 'clyps-story-bubbles.js' | asset_url | json }});
       }
       window.clypsStoryBubblesLoad = load;
       function bubbleFrom(event) {
@@ -337,6 +212,15 @@
         if (item) root.setAttribute('data-pending', item.getAttribute('data-story'));
         load();
       });
+      /* Shared links (#story=<id>) open that story directly. */
+      var match = /^#story=([\w-]+)$/.exec(window.location.hash);
+      if (match) {
+        var shared = document.querySelector('clyps-story-bubbles [data-story="' + match[1] + '"]');
+        if (shared) {
+          shared.closest('clyps-story-bubbles').setAttribute('data-pending', match[1]);
+          load();
+        }
+      }
     })();
   </script>
 {%- endif -%}
@@ -374,6 +258,16 @@
       "default": 5,
       "label": "t:sections.clyps_story_bubbles.settings.slide_duration.label",
       "info": "t:sections.clyps_story_bubbles.settings.slide_duration.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.clyps_story_bubbles.settings.header_shopping.content"
+    },
+    {
+      "type": "page",
+      "id": "wishlist_page",
+      "label": "t:sections.clyps_story_bubbles.settings.wishlist_page.label",
+      "info": "t:sections.clyps_story_bubbles.settings.wishlist_page.info"
     },
     {
       "type": "header",
@@ -477,177 +371,7 @@
   ],
   "blocks": [
     {
-      "type": "story",
-      "name": "t:sections.clyps_story_bubbles.blocks.story.name",
-      "settings": [
-        {
-          "type": "text",
-          "id": "title",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.title.label"
-        },
-        {
-          "type": "checkbox",
-          "id": "instagram_ring",
-          "default": false,
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.instagram_ring.label",
-          "info": "t:sections.clyps_story_bubbles.blocks.story.settings.instagram_ring.info"
-        },
-        {
-          "type": "image_picker",
-          "id": "cover_image",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.cover_image.label",
-          "info": "t:sections.clyps_story_bubbles.blocks.story.settings.cover_image.info"
-        },
-        {
-          "type": "header",
-          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.header_slides.content"
-        },
-        {
-          "type": "paragraph",
-          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.slides_info.content"
-        },
-        {
-          "type": "header",
-          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.header_slide_1.content"
-        },
-        {
-          "type": "image_picker",
-          "id": "image_1",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.image_1.label"
-        },
-        {
-          "type": "video",
-          "id": "video_1",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.video_1.label"
-        },
-        {
-          "type": "richtext",
-          "id": "text_1",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text_n.label"
-        },
-        {
-          "type": "url",
-          "id": "link_1",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.link_n.label"
-        },
-        {
-          "type": "text",
-          "id": "button_label_1",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.button_label_n.label"
-        },
-        {
-          "type": "header",
-          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.header_slide_2.content"
-        },
-        {
-          "type": "image_picker",
-          "id": "image_2",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.image_2.label"
-        },
-        {
-          "type": "video",
-          "id": "video_2",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.video_2.label"
-        },
-        {
-          "type": "richtext",
-          "id": "text_2",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text_n.label"
-        },
-        {
-          "type": "url",
-          "id": "link_2",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.link_n.label"
-        },
-        {
-          "type": "text",
-          "id": "button_label_2",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.button_label_n.label"
-        },
-        {
-          "type": "header",
-          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.header_slide_3.content"
-        },
-        {
-          "type": "image_picker",
-          "id": "image_3",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.image_3.label"
-        },
-        {
-          "type": "video",
-          "id": "video_3",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.video_3.label"
-        },
-        {
-          "type": "richtext",
-          "id": "text_3",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text_n.label"
-        },
-        {
-          "type": "url",
-          "id": "link_3",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.link_n.label"
-        },
-        {
-          "type": "text",
-          "id": "button_label_3",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.button_label_n.label"
-        },
-        {
-          "type": "header",
-          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.header_slide_4.content"
-        },
-        {
-          "type": "image_picker",
-          "id": "image_4",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.image_4.label"
-        },
-        {
-          "type": "video",
-          "id": "video_4",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.video_4.label"
-        },
-        {
-          "type": "richtext",
-          "id": "text_4",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text_n.label"
-        },
-        {
-          "type": "url",
-          "id": "link_4",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.link_n.label"
-        },
-        {
-          "type": "text",
-          "id": "button_label_4",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.button_label_n.label"
-        },
-        {
-          "type": "header",
-          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.header_link.content"
-        },
-        {
-          "type": "paragraph",
-          "content": "t:sections.clyps_story_bubbles.blocks.story.settings.defaults_info.content"
-        },
-        {
-          "type": "richtext",
-          "id": "text",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.text.label"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.link.label",
-          "info": "t:sections.clyps_story_bubbles.blocks.story.settings.link.info"
-        },
-        {
-          "type": "text",
-          "id": "button_label",
-          "label": "t:sections.clyps_story_bubbles.blocks.story.settings.button_label.label",
-          "info": "t:sections.clyps_story_bubbles.blocks.story.settings.button_label.info"
-        }
-      ]
+      "type": "_clyps-story"
     }
   ],
   "presets": [
@@ -656,16 +380,36 @@
       "category": "t:categories.storytelling",
       "blocks": [
         {
-          "type": "story"
+          "type": "_clyps-story",
+          "blocks": [
+            {
+              "type": "_clyps-story-slide"
+            }
+          ]
         },
         {
-          "type": "story"
+          "type": "_clyps-story",
+          "blocks": [
+            {
+              "type": "_clyps-story-slide"
+            }
+          ]
         },
         {
-          "type": "story"
+          "type": "_clyps-story",
+          "blocks": [
+            {
+              "type": "_clyps-story-slide"
+            }
+          ]
         },
         {
-          "type": "story"
+          "type": "_clyps-story",
+          "blocks": [
+            {
+              "type": "_clyps-story-slide"
+            }
+          ]
         }
       ]
     }

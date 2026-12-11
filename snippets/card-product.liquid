@@ -730,6 +730,7 @@
           </div>
         </div>
       {% endunless %}
+      {%- unless product_complementary -%}{%- render 'clyps-wishlist-heart', product: card_product -%}{%- endunless -%}
     </a>
     {% unless disable_badges %}{% render 'clyps-badges', product: card_product, mode: 'sr-text' %}{% endunless %}
     {% if product_complementary %}

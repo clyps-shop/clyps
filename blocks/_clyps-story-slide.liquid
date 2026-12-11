@@ -1,0 +1,191 @@
+{%- comment -%}
+  clyps Story Slide – one slide (image or video) of a clyps Story.
+  Private block (underscore prefix): only available inside _clyps-story, where slides can be
+  added, removed and reordered by drag & drop in the theme editor.
+  Text, link and button text are optional; empty fields use the story's defaults (handled by the viewer JS).
+  data-cover-src lets the parent story use the first slide image as bubble image.
+{%- endcomment -%}
+{%- liquid
+  assign slide_image = block.settings.image
+  assign slide_video = block.settings.video
+  assign has_media = false
+  if slide_image != blank or slide_video != blank
+    assign has_media = true
+  endif
+  assign cover_src = ''
+  if slide_image != blank
+    assign cover_src = slide_image | image_url: width: 240
+  elsif slide_video != blank and slide_video.preview_image != blank
+    assign cover_src = slide_video.preview_image | image_url: width: 240
+  endif
+  assign slide_label = block.settings.button_label | strip
+  assign slide_products = block.settings.products
+  assign product_handles = slide_products | map: 'handle' | join: ','
+-%}
+{%- if has_media or request.design_mode -%}
+  <div
+    class="csb-slide{% if slide_video != blank %} csb-slide--video{% elsif has_media == false %} csb-slide--placeholder{% endif %}"
+    {%- if block.settings.link != blank %} data-link="{{ block.settings.link | escape }}"{% endif -%}
+    {%- if slide_label != blank %} data-link-label="{{ slide_label | escape }}"{% endif -%}
+    {%- if cover_src != blank %} data-cover-src="{{ cover_src }}"{% endif -%}
+    {%- if slide_products.size > 0 %} data-product-count="{{ slide_products.size }}" data-product-handles="{{ product_handles | escape }}"{% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- if slide_video != blank -%}
+      {{
+        slide_video
+        | video_tag:
+          image_size: '1080x',
+          playsinline: true,
+          muted: true,
+          preload: 'none',
+          class: 'csb-slide__media'
+      }}
+    {%- elsif slide_image != blank -%}
+      {{
+        slide_image
+        | image_url: width: 1290
+        | image_tag:
+          widths: '375, 540, 750, 828, 1080, 1290',
+          sizes: '(min-width: 768px) calc((100vh - 2rem) * 9 / 16), 100vw',
+          loading: 'lazy',
+          class: 'csb-slide__media'
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'csb-slide__media' }}
+    {%- endif -%}
+    {%- if block.settings.text != blank -%}
+      <div class="csb-slide__caption" data-caption hidden>{{ block.settings.text }}</div>
+    {%- endif -%}
+    {%- if slide_products.size > 0 -%}
+      {%- comment -%}
+        The markers let the story leave product cards (prices, stock) out of its "seen" fingerprint.
+      {%- endcomment -%}
+      <!--csb-products-->
+      <div class="csb-slide__products" data-products hidden>
+        {%- for product in slide_products -%}
+          {%- liquid
+            assign variant = product.selected_or_first_available_variant
+            assign product_image = product.featured_image
+            assign product_alt = product_image.alt | default: product.title
+          -%}
+          <article class="csb-product" data-handle="{{ product.handle | escape }}">
+            <a class="csb-product__image" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+              {%- if product_image != blank -%}
+                {{
+                  product_image
+                  | image_url: width: 240
+                  | image_tag: widths: '120, 180, 240', sizes: '80px', loading: 'lazy', alt: product_alt
+                }}
+              {%- endif -%}
+            </a>
+            <div class="csb-product__info">
+              <a class="csb-product__title" href="{{ product.url }}">{{ product.title | escape }}</a>
+              <p class="csb-product__price">
+                {%- if variant.compare_at_price > variant.price -%}
+                  <s class="csb-product__compare" data-compare>{{ variant.compare_at_price | money }}</s>{{ ' ' }}
+                {%- else -%}
+                  <s class="csb-product__compare" data-compare hidden></s>
+                {%- endif -%}
+                <span data-price>{{ variant.price | money }}</span>
+              </p>
+              {%- unless product.has_only_default_variant -%}
+                <select
+                  class="csb-product__select"
+                  data-variant-select
+                  aria-label="{{ 'sections.clyps_story_bubbles.variant' | t }}: {{ product.title | escape }}"
+                >
+                  {%- for option in product.variants -%}
+                    <option
+                      value="{{ option.id }}"
+                      data-price="{{ option.price | money | escape }}"
+                      data-compare="{% if option.compare_at_price > option.price %}{{ option.compare_at_price | money | escape }}{% endif %}"
+                      {% if option.id == variant.id %}selected{% endif %}
+                      {% unless option.available %}disabled{% endunless %}
+                    >
+                      {{- option.title | escape -}}
+                      {%- unless option.available %} – {{ 'sections.clyps_story_bubbles.sold_out' | t }}{% endunless -%}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              {%- endunless -%}
+            </div>
+            <div class="csb-product__actions">
+              <button
+                type="button"
+                class="csb-product__wish"
+                data-wish
+                aria-pressed="false"
+                aria-label="{{ 'sections.clyps_story_bubbles.wishlist_toggle' | t: product: product.title }}"
+              >
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/></svg>
+              </button>
+              <button
+                type="button"
+                class="csb-product__add"
+                data-add
+                data-variant-id="{{ variant.id }}"
+                {% unless product.available %}disabled{% endunless %}
+              >
+                {%- if product.available -%}
+                  {{ 'sections.clyps_story_bubbles.add_to_cart' | t }}
+                {%- else -%}
+                  {{ 'sections.clyps_story_bubbles.sold_out' | t }}
+                {%- endif -%}
+              </button>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+      <!--/csb-products-->
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.clyps_story_bubbles.blocks.slide.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.clyps_story_bubbles.blocks.slide.settings.image.label"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.clyps_story_bubbles.blocks.slide.settings.video.label",
+      "info": "t:sections.clyps_story_bubbles.blocks.slide.settings.video.info"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "limit": 6,
+      "label": "t:sections.clyps_story_bubbles.blocks.slide.settings.products.label",
+      "info": "t:sections.clyps_story_bubbles.blocks.slide.settings.products.info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.clyps_story_bubbles.blocks.slide.settings.text.label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.clyps_story_bubbles.blocks.slide.settings.link.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.clyps_story_bubbles.blocks.slide.settings.button_label.label",
+      "info": "t:sections.clyps_story_bubbles.blocks.slide.settings.button_label.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.clyps_story_bubbles.blocks.slide.name"
+    }
+  ]
+}
+{% endschema %}

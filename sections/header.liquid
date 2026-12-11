@@ -355,6 +355,7 @@
                   </span>
                 </a>
               {%- endif -%}
+              {%- render 'clyps-header-wishlist', section: section -%}
               {%- unless settings.hide_cart -%}
                 <div class="header-icon-cart cursor-pointer relative flex items-center">
                   <a 
@@ -592,6 +593,7 @@
               </span>
             </a>
           {%- endif -%}
+          {%- render 'clyps-header-wishlist', section: section -%}
           {%- unless settings.hide_cart -%}
             <div class="header-icon-cart cursor-pointer relative flex items-center">
               <a 
@@ -847,6 +849,12 @@
       "default": "left-left",
       "label": "t:sections.header.settings.logo_position.label",
       "info": "t:sections.header.settings.logo_position.info"
+    },
+    {
+      "type": "page",
+      "id": "clyps_wishlist_page",
+      "label": "t:sections.clyps_wishlist.settings.header_page.label",
+      "info": "t:sections.clyps_wishlist.settings.header_page.info"
     },
     {
       "type": "select",

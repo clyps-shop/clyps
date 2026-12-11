@@ -1,0 +1,24 @@
+{%- comment -%}
+  clyps: wishlist heart on product cards. Mobile: takes the place of the quick-view magnifier (which
+  is hidden there). Desktop: bottom right of the image. Same look as the quick-view buttons.
+  The click is handled by assets/clyps-wishlist-buttons.js (loaded in layout/theme.liquid).
+  Renders: product (product). On mobile it moves up when the quick-add cart button sits below it
+  (same Alpine condition the theme uses for the magnifier).
+{%- endcomment -%}
+{%- if product != blank -%}
+  <button
+    type="button"
+    class="clyps-card-wish button button-disable-effect button--quickview not-icon rounded-full"
+    {%- unless settings.hide_cart %}
+      x-data
+      :class="$store.xQuickView && $store.xQuickView.show_atc_button ? 'clyps-card-wish--lift' : ''"
+    {%- endunless %}
+    data-clyps-wish="{{ product.handle | escape }}"
+    aria-pressed="false"
+    aria-label="{{ 'sections.clyps_wishlist.toggle' | t: product: product.title }}"
+  >
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="M12 20.25S3 15.1 3 8.85A4.85 4.85 0 0 1 12 6.3a4.85 4.85 0 0 1 9 2.55c0 6.25-9 11.4-9 11.4Z"/>
+    </svg>
+  </button>
+{%- endif -%}

@@ -277,6 +277,7 @@
       {%- if settings.countdown_timer_message -%}
         <script src="{{ 'cart-countdown-timer.js' | asset_url }}" defer></script>
       {%- endif -%}
+      {%- render 'clyps-wishlist-global' -%}
       <script src="{{ 'theme.js' | asset_url }}" defer></script>
       <script src="{{ 'vendors.js' | asset_url }}" defer></script>
       <script src="{{ 'variant-select-card.js' | asset_url }}" defer></script>

@@ -22,6 +22,9 @@
     muted: '<path d="M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6"/>',
     sound: '<path d="M4 9v6h4l5 4V5L8 9zM17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/>',
     prev: '<path d="M15 5l-7 7 7 7"/>',
+    bag: '<path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8"/>',
+    heart: '<path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/>',
+    share: '<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
     next: '<path d="M9 5l7 7-7 7"/>'
   };
   const icon = (name) =>
@@ -110,8 +113,28 @@
           <button type="button" class="csb-viewer__zone csb-viewer__zone--next" data-next>${icon('next')}</button>
           <div class="csb-viewer__bottom" data-chrome data-bottom>
             <div class="csb-viewer__text" data-text hidden></div>
-            <a class="csb-viewer__cta" data-cta hidden></a>
+            <div class="csb-viewer__actions">
+              <div class="csb-viewer__actions-start">
+                <button type="button" class="csb-viewer__btn csb-viewer__bag" data-bag aria-expanded="false" hidden>
+                  ${icon('bag')}<span class="csb-viewer__badge" data-bag-count aria-hidden="true"></span>
+                </button>
+              </div>
+              <a class="csb-viewer__cta" data-cta hidden></a>
+              <div class="csb-viewer__actions-end">
+                <button type="button" class="csb-viewer__btn csb-viewer__wish" data-wish-slide aria-pressed="false" hidden>${icon('heart')}</button>
+                <button type="button" class="csb-viewer__btn" data-share>${icon('share')}</button>
+              </div>
+            </div>
           </div>
+          <section class="csb-viewer__sheet" data-sheet hidden>
+            <div class="csb-viewer__sheet-head">
+              <h2 class="csb-viewer__sheet-title" data-sheet-title></h2>
+              <button type="button" class="csb-viewer__btn" data-sheet-close>${icon('close')}</button>
+            </div>
+            <div class="csb-viewer__sheet-list" data-sheet-list></div>
+            <p class="csb-viewer__sheet-status" data-sheet-status role="status" aria-live="polite"></p>
+          </section>
+          <div class="csb-viewer__toast" data-toast role="status" aria-live="polite" hidden></div>
           <p class="csb-viewer__sr" data-live aria-live="polite"></p>
         </div>`;
 
@@ -129,6 +152,29 @@
       this.muteBtn = $('[data-mute]');
       this.closeBtn = $('[data-close]');
       this.closeBtn.setAttribute('aria-label', d.labelClose || '');
+      this.bagBtn = $('[data-bag]');
+      this.bagCount = $('[data-bag-count]');
+      this.wishBtn = $('[data-wish-slide]');
+      this.shareBtn = $('[data-share]');
+      this.sheet = $('[data-sheet]');
+      this.sheetList = $('[data-sheet-list]');
+      this.sheetStatus = $('[data-sheet-status]');
+      this.toastEl = $('[data-toast]');
+      const sheetTitle = $('[data-sheet-title]');
+      sheetTitle.id = `csb-sheet-${Math.random().toString(36).slice(2, 9)}`;
+      sheetTitle.textContent = d.labelProductsTitle || '';
+      this.sheet.setAttribute('aria-labelledby', sheetTitle.id);
+      this.sheet.id = `${sheetTitle.id}-region`;
+      this.bagBtn.setAttribute('aria-controls', this.sheet.id);
+      $('[data-sheet-close]').setAttribute('aria-label', d.labelProductsClose || '');
+      this.wishBtn.setAttribute('aria-label', d.labelWishSlide || '');
+      this.shareBtn.setAttribute('aria-label', d.labelShare || '');
+      this.bagBtn.addEventListener('click', () => this.openSheet());
+      $('[data-sheet-close]').addEventListener('click', () => this.closeSheet());
+      this.wishBtn.addEventListener('click', () => this.toggleSlideWishlist());
+      this.shareBtn.addEventListener('click', () => this.share());
+      this.sheetList.addEventListener('click', (event) => this.onSheetClick(event));
+      this.sheetList.addEventListener('change', (event) => this.onVariantChange(event));
       $('[data-prev]').setAttribute('aria-label', d.labelPrev || '');
       $('[data-next]').setAttribute('aria-label', d.labelNext || '');
 
@@ -140,7 +186,8 @@
 
       dialog.addEventListener('cancel', (event) => {
         event.preventDefault();
-        this.close();
+        if (this.sheetOpen) this.closeSheet();
+        else this.close();
       });
       dialog.addEventListener('close', () => {
         if (this.isOpen) this.close(false);
@@ -190,7 +237,7 @@
       document.addEventListener('visibilitychange', this.onVisibility);
       if (!this.dialog.open) this.dialog.showModal();
       this.showStory(index, 0, true);
-      this.closeBtn.focus();
+      this.closeBtn.focus({ preventScroll: true });
       this.lastTime = performance.now();
       this.loop = requestAnimationFrame((t) => this.tick(t));
     }
@@ -203,8 +250,13 @@
       document.removeEventListener('visibilitychange', this.onVisibility);
       document.documentElement.classList.remove('csb-lock');
       this.resetGesture();
+      this.closeSheet(false);
+      this.hideToast();
       if (closeDialog && this.dialog && this.dialog.open) this.dialog.close();
       if (this.media) this.media.replaceChildren();
+      if (/^#story=/.test(window.location.hash) && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
       const item = this.items()[this.storyIndex];
       const bubble = item && item.querySelector('.csb__bubble');
       if (bubble) {
@@ -273,7 +325,9 @@
       this.fills.forEach((fill, i) => this.setFill(fill, i < index ? 1 : 0));
 
       const slide = this.slides[index];
+      this.closeSheet(false);
       this.updateCaption(slide);
+      this.updateActions(slide);
       this.video = slide ? slide.querySelector('video') : null;
       this.muteBtn.hidden = !this.video;
       if (this.video) {
@@ -315,6 +369,181 @@
         this.ctaEl.removeAttribute('href');
       }
       this.ctaEl.hidden = !link;
+    }
+
+    /* ---------- shopping: products, wishlist, share ---------- */
+
+    commerce() {
+      return window.clypsCommerce || null;
+    }
+
+    slideHandles(slide = this.slides && this.slides[this.slideIndex]) {
+      const value = slide ? slide.dataset.productHandles || '' : '';
+      return value ? value.split(',').filter(Boolean) : [];
+    }
+
+    /* With linked products the bag replaces the link button; without products the button stays. */
+    updateActions(slide) {
+      const count = slide ? parseInt(slide.dataset.productCount, 10) || 0 : 0;
+      const hasProducts = count > 0 && !!slide.querySelector('[data-products]');
+      this.bagBtn.hidden = !hasProducts;
+      this.bagCount.textContent = hasProducts ? String(count) : '';
+      this.bagBtn.setAttribute('aria-label', (this.dataset.labelProducts || '').replace('[count]', count));
+      if (hasProducts) this.ctaEl.hidden = true;
+      this.wishBtn.hidden = !hasProducts || !this.commerce();
+      this.updateWishButtons();
+    }
+
+    updateWishButtons() {
+      const commerce = this.commerce();
+      if (!commerce || !this.wishBtn) return;
+      const handles = this.slideHandles();
+      const all = handles.length > 0 && handles.every((handle) => commerce.wishlist.has(handle));
+      this.wishBtn.setAttribute('aria-pressed', String(all));
+      this.sheetList.querySelectorAll('[data-handle]').forEach((card) => {
+        const button = card.querySelector('[data-wish]');
+        if (button) button.setAttribute('aria-pressed', String(commerce.wishlist.has(card.dataset.handle)));
+      });
+    }
+
+    openSheet() {
+      const slide = this.slides[this.slideIndex];
+      const products = slide && slide.querySelector('[data-products]');
+      if (!products) return;
+      this.sheetList.replaceChildren(...Array.from(products.children, (node) => node.cloneNode(true)));
+      const commerce = this.commerce();
+      this.sheetList.querySelectorAll('[data-wish]').forEach((button) => {
+        button.hidden = !commerce;
+      });
+      this.sheetStatus.textContent = '';
+      this.updateWishButtons();
+      this.sheet.hidden = false;
+      this.sheetOpen = true;
+      this.bagBtn.setAttribute('aria-expanded', 'true');
+      this.stage.classList.add('has-sheet');
+      this.setReason('sheet', true);
+      const first = this.sheet.querySelector('[data-sheet-close]');
+      if (first) first.focus({ preventScroll: true });
+    }
+
+    closeSheet(returnFocus = true) {
+      if (!this.sheetOpen) return;
+      this.sheetOpen = false;
+      this.sheet.hidden = true;
+      this.sheetList.replaceChildren();
+      this.bagBtn.setAttribute('aria-expanded', 'false');
+      this.stage.classList.remove('has-sheet');
+      this.setReason('sheet', false);
+      if (returnFocus && !this.bagBtn.hidden) this.bagBtn.focus({ preventScroll: true });
+    }
+
+    onVariantChange(event) {
+      const select = event.target.closest('[data-variant-select]');
+      if (!select) return;
+      const card = select.closest('[data-handle]');
+      const option = select.options[select.selectedIndex];
+      if (!card || !option) return;
+      const price = card.querySelector('[data-price]');
+      const compare = card.querySelector('[data-compare]');
+      if (price) price.textContent = option.dataset.price || '';
+      if (compare) {
+        compare.textContent = option.dataset.compare || '';
+        compare.hidden = !option.dataset.compare;
+      }
+      const add = card.querySelector('[data-add]');
+      if (add) add.dataset.variantId = option.value;
+    }
+
+    async onSheetClick(event) {
+      const commerce = this.commerce();
+      const wish = event.target.closest('[data-wish]');
+      if (wish && commerce) {
+        const card = wish.closest('[data-handle]');
+        const saved = commerce.wishlist.toggle(card.dataset.handle);
+        this.updateWishButtons();
+        this.sheetStatus.textContent = saved ? this.dataset.labelWishAdded || '' : this.dataset.labelWishRemoved || '';
+        return;
+      }
+      const add = event.target.closest('[data-add]');
+      if (!add || add.disabled) return;
+      if (!commerce) {
+        /* helper missing – fall back to the product page */
+        const link = add.closest('[data-handle]').querySelector('a[href]');
+        if (link) window.location.href = link.href;
+        return;
+      }
+      add.disabled = true;
+      add.setAttribute('aria-busy', 'true');
+      try {
+        await commerce.addToCart(add.dataset.variantId, { openDrawer: false });
+        this.showSheetStatus(this.dataset.labelAdded || '', this.dataset.cartUrl, this.dataset.labelCart);
+      } catch (error) {
+        this.showSheetStatus(error.shopMessage || this.dataset.labelError || '');
+      } finally {
+        add.disabled = false;
+        add.removeAttribute('aria-busy');
+      }
+    }
+
+    showSheetStatus(text, url, linkText) {
+      this.sheetStatus.textContent = text;
+      if (url && linkText) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.textContent = linkText;
+        this.sheetStatus.append(' ', link);
+      }
+    }
+
+    toggleSlideWishlist() {
+      const commerce = this.commerce();
+      const handles = this.slideHandles();
+      if (!commerce || !handles.length) return;
+      const all = handles.every((handle) => commerce.wishlist.has(handle));
+      handles.forEach((handle) => (all ? commerce.wishlist.remove(handle) : commerce.wishlist.add(handle)));
+      this.updateWishButtons();
+      if (all) this.showToast(this.dataset.labelWishRemoved || '');
+      else this.showToast(this.dataset.labelWishAdded || '', this.dataset.wishlistUrl, this.dataset.labelWishView);
+    }
+
+    async share() {
+      const item = this.items()[this.storyIndex];
+      if (!item) return;
+      const url = `${window.location.origin}${window.location.pathname}${window.location.search}#story=${item.dataset.story}`;
+      const title = item.dataset.title || document.title;
+      this.setReason('share', true);
+      try {
+        if (navigator.share) {
+          await navigator.share({ title, url });
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+          this.showToast(this.dataset.labelCopied || '');
+        } else {
+          window.prompt(this.dataset.labelShare || '', url);
+        }
+      } catch (error) {
+        /* share sheet dismissed */
+      } finally {
+        this.setReason('share', false);
+      }
+    }
+
+    showToast(text, url, linkText) {
+      clearTimeout(this.toastTimer);
+      this.toastEl.textContent = text;
+      if (url && linkText) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.textContent = linkText;
+        this.toastEl.append(' ', link);
+      }
+      this.toastEl.hidden = false;
+      this.toastTimer = setTimeout(() => this.hideToast(), url ? 5000 : 2500);
+    }
+
+    hideToast() {
+      clearTimeout(this.toastTimer);
+      if (this.toastEl) this.toastEl.hidden = true;
     }
 
     next() {
@@ -430,6 +659,7 @@
     onKey(event) {
       const target = event.target;
       const onControl = target.closest && target.closest('a, button');
+      if (this.sheetOpen) return;
       switch (event.key) {
         case 'ArrowRight':
           event.preventDefault();
@@ -451,7 +681,7 @@
 
     onPointerDown(event) {
       if (!event.isPrimary || event.button > 0) return;
-      if (event.target.closest('.csb-viewer__top button, .csb-viewer__bottom a')) return;
+      if (event.target.closest('.csb-viewer__top button, .csb-viewer__bottom a, .csb-viewer__bottom button, [data-sheet], [data-toast]')) return;
       this.gesture = { x: event.clientX, y: event.clientY, dx: 0, dy: 0, moved: false };
       clearTimeout(this.holdTimer);
       this.holdTimer = setTimeout(() => {

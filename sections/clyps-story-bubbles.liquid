@@ -137,6 +137,20 @@
   data-label-next="{{ 'sections.clyps_story_bubbles.next' | t }}"
   data-label-status="{{ 'sections.clyps_story_bubbles.status' | t: current: '[current]', total: '[total]', title: '[title]' }}"
   data-label-cta="{{ 'sections.clyps_story_bubbles.cta_default' | t }}"
+  data-label-products="{{ 'sections.clyps_story_bubbles.products_open' | t: count: '[count]' }}"
+  data-label-products-title="{{ 'sections.clyps_story_bubbles.products_title' | t }}"
+  data-label-products-close="{{ 'sections.clyps_story_bubbles.products_close' | t }}"
+  data-label-added="{{ 'sections.clyps_story_bubbles.added' | t }}"
+  data-label-cart="{{ 'sections.clyps_story_bubbles.view_cart' | t }}"
+  data-label-error="{{ 'sections.clyps_story_bubbles.cart_error' | t }}"
+  data-label-wish-slide="{{ 'sections.clyps_story_bubbles.wishlist_slide' | t }}"
+  data-label-wish-added="{{ 'sections.clyps_story_bubbles.wishlist_added' | t }}"
+  data-label-wish-removed="{{ 'sections.clyps_story_bubbles.wishlist_removed' | t }}"
+  data-label-wish-view="{{ 'sections.clyps_story_bubbles.wishlist_view' | t }}"
+  data-label-share="{{ 'sections.clyps_story_bubbles.share' | t }}"
+  data-label-copied="{{ 'sections.clyps_story_bubbles.link_copied' | t }}"
+  data-cart-url="{{ routes.cart_url }}"
+  {%- if section.settings.wishlist_page != blank %} data-wishlist-url="{{ section.settings.wishlist_page.url }}"{% endif %}
 >
   {%- if section.settings.heading != blank -%}
     <div class="page-width x-pgw mx-auto">
@@ -163,6 +177,12 @@
       } catch (e) {}
       if (window.clypsStoryBubblesLoad) return;
       var requested = false;
+      function addScript(src) {
+        var script = document.createElement('script');
+        script.src = src;
+        script.async = false;
+        document.head.appendChild(script);
+      }
       function load() {
         if (requested) return;
         requested = true;
@@ -171,10 +191,8 @@
         link.href = {{ 'clyps-story-bubbles.css' | asset_url | json }};
         link.setAttribute('data-csb-css', '');
         document.head.appendChild(link);
-        var script = document.createElement('script');
-        script.src = {{ 'clyps-story-bubbles.js' | asset_url | json }};
-        script.defer = true;
-        document.head.appendChild(script);
+        if (!window.clypsCommerce) addScript({{ 'clyps-commerce.js' | asset_url | json }});
+        addScript({{ 'clyps-story-bubbles.js' | asset_url | json }});
       }
       window.clypsStoryBubblesLoad = load;
       function bubbleFrom(event) {
@@ -196,6 +214,15 @@
         if (item) root.setAttribute('data-pending', item.getAttribute('data-story'));
         load();
       });
+      /* Shared links (#story=<id>) open that story directly. */
+      var match = /^#story=([\w-]+)$/.exec(window.location.hash);
+      if (match) {
+        var shared = document.querySelector('clyps-story-bubbles [data-story="' + match[1] + '"]');
+        if (shared) {
+          shared.closest('clyps-story-bubbles').setAttribute('data-pending', match[1]);
+          load();
+        }
+      }
     })();
   </script>
 {%- endif -%}
@@ -233,6 +260,16 @@
       "default": 5,
       "label": "t:sections.clyps_story_bubbles.settings.slide_duration.label",
       "info": "t:sections.clyps_story_bubbles.settings.slide_duration.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.clyps_story_bubbles.settings.header_shopping.content"
+    },
+    {
+      "type": "page",
+      "id": "wishlist_page",
+      "label": "t:sections.clyps_story_bubbles.settings.wishlist_page.label",
+      "info": "t:sections.clyps_story_bubbles.settings.wishlist_page.info"
     },
     {
       "type": "header",

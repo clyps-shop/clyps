@@ -36,7 +36,21 @@
       assign title = raw_title | escape
     endif
 
-    assign fingerprint = slides_html | append: '|' | append: block.settings.text | append: '|' | append: block.settings.link | append: '|' | append: block.settings.button_label
+    comment
+      Product cards (prices, stock) are left out, so only real content changes light the ring up
+      again. Linked products still count via data-product-handles on the slide.
+    endcomment
+    assign fingerprint = ''
+    assign fingerprint_parts = slides_html | split: '<!--csb-products-->'
+    for part in fingerprint_parts
+      if forloop.first
+        assign fingerprint = part
+      else
+        assign part_tail = part | split: '<!--/csb-products-->' | last
+        assign fingerprint = fingerprint | append: part_tail
+      endif
+    endfor
+    assign fingerprint = fingerprint | append: '|' | append: block.settings.text | append: '|' | append: block.settings.link | append: '|' | append: block.settings.button_label
     assign story_version = fingerprint | md5 | slice: 0, 10
     assign default_label = block.settings.button_label | strip
   -%}

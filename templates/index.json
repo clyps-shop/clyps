@@ -350,6 +350,7 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "video": "shopify://files/videos/B527CF7A-D88A-4BE4-AD62-825290F34346.webm",
+                "products": [],
                 "text": "<p><strong>Clip öffnen, ans Ohr setzen, an die richtige Stelle schieben – fertig!</strong><br/>Ganz ohne Piercing, in wenigen Sekunden.</p>",
                 "link": "shopify://pages/how-to-clyps",
                 "button_label": "Weitere Tipps zum Anlegen"
@@ -360,6 +361,7 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "image": "shopify://shop_images/18.jpg",
+                "products": [],
                 "text": "",
                 "link": "",
                 "button_label": ""
@@ -370,6 +372,7 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "video": "shopify://files/videos/copy_096E9082-8582-4AEF-BD46-5FAA00988F61 3.webm",
+                "products": [],
                 "text": "",
                 "link": "shopify://collections/alle",
                 "button_label": "Alle Ohrclips entdecken"
@@ -380,6 +383,7 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "image": "shopify://shop_images/19.jpg",
+                "products": [],
                 "text": "",
                 "link": "mailto:hey@clyps.shop",
                 "button_label": "Schreib uns ❤️"
@@ -410,9 +414,12 @@
               "name": "t:sections.clyps_story_bubbles.blocks.slide.name",
               "settings": {
                 "image": "shopify://shop_images/nova-kette4.png",
+                "products": [
+                  "nova-kette"
+                ],
                 "text": "<p>Neu bei uns: <strong>Nova</strong>, die Kette, die <em>Stella </em>und <em>Estelle</em> zum perfekten Set macht. Hol dir den funkelnden Look von Ohr bis Dekolleté und spar im Set 20 %.</p>",
-                "link": "shopify://products/nova-kette",
-                "button_label": "Nova entdecken"
+                "link": "",
+                "button_label": ""
               },
               "blocks": {}
             },
@@ -420,9 +427,12 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "image": "shopify://shop_images/IMG_7057.jpg",
+                "products": [
+                  "bonnie-hoops-ohrclips"
+                ],
                 "text": "<p><strong>NEU: Bonnie Ohrclips</strong><br/>Zeitlose Klassiker für jeden Tag: dezent genug fürs Büro, auffällig genug für den Feierabend. Erhältlich in Gold und Silber.</p>",
-                "link": "shopify://products/bonnie-hoops-ohrclips",
-                "button_label": "Jetzt entdecken"
+                "link": "",
+                "button_label": ""
               },
               "blocks": {}
             },
@@ -430,9 +440,15 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "video": "shopify://files/videos/IMG_7555.MOV",
+                "products": [
+                  "estelle-ohrstecker",
+                  "ines-ohrstecker",
+                  "livia-drops-ohrstecker",
+                  "stella-ohrstecker"
+                ],
                 "text": "<p>CLYPS Bestseller jetzt auch als Ohrstecker.<br/>Wir denken an alle.❤️</p>",
-                "link": "shopify://collections/ohrstecker",
-                "button_label": "Ohrringe shoppen"
+                "link": "",
+                "button_label": ""
               },
               "blocks": {}
             },
@@ -440,6 +456,7 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "image": "shopify://shop_images/tara-ear-cuff-set-silber-tragebild.webp",
+                "products": [],
                 "text": "<p><strong>Neu bei CLYPS: Ear Cuffs!</strong> ✨<br/>Kombinier sie mit deinen Lieblings-Ohrclips und style deinen perfekten Earstack – ganz ohne Piercing.</p>",
                 "link": "shopify://collections/ear-cuffs",
                 "button_label": "Earstack bauen"
@@ -469,6 +486,7 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "image": "shopify://shop_images/IMG_2636.jpg",
+                "products": [],
                 "text": "<p>Jetzt Weihnachtsgeschenke sichern:<br/><strong>Spare 20% ab 2 Ohrclips</strong></p>",
                 "link": "shopify://collections/alle",
                 "button_label": "Jetzt sparen"
@@ -479,6 +497,7 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "image": "shopify://shop_images/IMG_7042.jpg",
+                "products": [],
                 "text": "<p>Spare bis zu 40% auf Ear Cuffs!</p>",
                 "link": "shopify://collections/ear-cuffs",
                 "button_label": "Jetzt Ear Cuffs entdecken"
@@ -489,6 +508,7 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "image": "shopify://shop_images/CLYPS_-_Storys_14229e0e-16aa-450d-8240-7bf84f1c1098.png",
+                "products": [],
                 "text": "<p>Baue den perfekten Ear Stack und spare dabei!</p>",
                 "link": "shopify://collections/all",
                 "button_label": "Jetzt kombinieren & sparen"
@@ -517,6 +537,7 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "image": "shopify://shop_images/IMG_2402.jpg",
+                "products": [],
                 "text": "<p>Der erste eigene Ohrschmuck soll Freude machen und von Anfang an mit einem guten Gefühl verbunden sein.🩷</p>",
                 "link": "shopify://collections/clyps-kids",
                 "button_label": "Jetzt entdecken"
@@ -527,6 +548,7 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "video": "shopify://files/videos/IMG_3408.webm",
+                "products": [],
                 "text": "<p>Gemacht für Alltag, Spielen und kleine Abenteuer! 🐒</p>",
                 "link": "shopify://collections/clyps-kids",
                 "button_label": "Ersten eigenen Schmuck shoppen"
@@ -537,6 +559,7 @@
               "type": "_clyps-story-slide",
               "settings": {
                 "image": "shopify://shop_images/schmetterling-kinder-ohrclips-gold-tragebild-1.jpg",
+                "products": [],
                 "text": "<p><strong>Speziell für empfindliche Kinderohren entwickelt</strong><br/>Der erste eigene Schmuck soll sich besonders gut anfühlen und angenehm zu tragen sein.<br/>Deshalb verbinden CLYPS Kids hochwertige Materialien mit einer leichten, kindgerechten Verarbeitung.</p>",
                 "link": "shopify://pages/material-pflege",
                 "button_label": "Mehr zu Material & Pflege"
@@ -972,12 +995,63 @@
             "video_alt_text": "",
             "product_card": ""
           }
+        },
+        "collection_FdkFNQ": {
+          "type": "collection",
+          "name": "Schmuck",
+          "settings": {
+            "collection": "ohrstecker",
+            "show_description": true,
+            "description": "",
+            "number_of_lines_shown": "none",
+            "read_more_label": "Read more",
+            "see_less_label": "See less",
+            "show_vendor": false,
+            "show_rating": false,
+            "show_highlighted_features": true,
+            "show_highlighted_attributes": true,
+            "show_quickview": true,
+            "show_promotion": false,
+            "promotion_position": "left",
+            "card_link": "",
+            "open_new_window": false,
+            "heading": "Featured collection",
+            "highlight_type": "underline",
+            "heading_size": 70,
+            "content": "<p>10% OFF</p>",
+            "text_size": 100,
+            "content_alignment": "center",
+            "content_position": "bottom",
+            "button_label": "See more",
+            "button_link": "",
+            "open_new_window_button": false,
+            "show_button_style": "primary",
+            "enable_text_overlay": false,
+            "overlay_opacity": 0,
+            "image_ratio": "100",
+            "background_color": "rgba(0,0,0,0)",
+            "color_text": "rgba(0,0,0,0)",
+            "color_heading_highlight_light": "rgba(0,0,0,0)",
+            "color_button": "rgba(0,0,0,0)",
+            "color_text_button": "rgba(0,0,0,0)",
+            "color_button_hover": "rgba(0,0,0,0)",
+            "color_text_button_hover": "rgba(0,0,0,0)",
+            "color_button_secondary": "rgba(0,0,0,0)",
+            "secondary_button_text": "rgba(0,0,0,0)",
+            "colors_text_link": "rgba(0,0,0,0)",
+            "show_sound_control": false,
+            "video_url": "",
+            "enable_video_autoplay": false,
+            "video_alt_text": "",
+            "product_card": ""
+          }
         }
       },
       "block_order": [
         "template--21828924539181__e32885d8-0a8f-4c4f-8801-377d01cb7656-collection-1",
         "collection_jiTdPX",
-        "collection_rpcymw"
+        "collection_rpcymw",
+        "collection_FdkFNQ"
       ],
       "settings": {
         "title": "Alle Ohrringe",

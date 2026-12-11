@@ -1,0 +1,45 @@
+{%- comment -%}
+  One product row inside a clyps Set Bundle option (snippets/clyps-set-bundle.liquid).
+
+  Accepts:
+  - item_product: {Object} product in the set
+  - selected: {Object} preselected variant
+  - uid: {String} unique id prefix
+  - index: {Number} position in the set
+{%- endcomment -%}
+<li class="cbp-item" data-csb-item>
+  <span class="cbp-item__media" aria-hidden="true">
+    {%- assign item_image = selected.featured_image | default: item_product.featured_image -%}
+    {%- if item_image != blank -%}
+      {{
+        item_image
+        | image_url: width: 160
+        | image_tag: widths: '80, 160', sizes: '64px', loading: 'lazy', alt: '', class: 'cbp-item__img'
+      }}
+    {%- endif -%}
+  </span>
+  <span class="cbp-item__body">
+    <span class="cbp-item__title">{{ item_product.title | escape }}</span>
+    {%- if item_product.has_only_default_variant -%}
+      <input type="hidden" data-csb-variant value="{{ selected.id }}" data-price="{{ selected.price }}">
+    {%- else -%}
+      <label class="cbp-sr" for="{{ uid }}-v{{ index }}">
+        {{- 'sections.clyps_bundle_builder.variant_label' | t }}: {{ item_product.title | escape -}}
+      </label>
+      <select id="{{ uid }}-v{{ index }}" class="cbp-select" data-csb-variant>
+        {%- for variant in item_product.variants -%}
+          <option
+            value="{{ variant.id }}"
+            data-price="{{ variant.price }}"
+            {% if variant.featured_image %}data-image="{{ variant.featured_image | image_url: width: 160 }}"{% endif %}
+            {% if variant.id == selected.id %}selected{% endif %}
+            {% unless variant.available %}disabled{% endunless %}
+          >
+            {{- variant.title | escape -}}
+            {%- unless variant.available %} – {{ 'sections.clyps_bundle_builder.sold_out' | t }}{% endunless -%}
+          </option>
+        {%- endfor -%}
+      </select>
+    {%- endif -%}
+  </span>
+</li>

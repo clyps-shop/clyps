@@ -1,0 +1,132 @@
+{%- comment -%}
+  clyps Set Bundle (product page block)
+  Fixed sets for one product: "just this product" or this product plus one of up to two
+  chosen partner products (e.g. Nova Kette + Stella Ohrclips). Items go into the cart as
+  separate lines, so the shop's automatic discount applies. The discount setting only drives
+  the price preview and must match the automatic discount in the Shopify admin.
+
+  Accepts:
+  - product: {Object}
+  - block: {Object} main-product block of type clyps_set_bundle
+  - section: {Object}
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign discount = block.settings.discount
+  assign preselect = block.settings.preselect_bundle
+  assign uid = 'csb-' | append: block.id
+
+  assign money_format = shop.money_format
+  if settings.currency_code_enable
+    assign money_format = shop.money_with_currency_format
+  endif
+
+  assign partner_count = 0
+  for i in (1..2)
+    assign key = 'product_' | append: i
+    assign partner = block.settings[key]
+    if partner != blank and partner.available and partner.id != product.id
+      assign partner_count = partner_count | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if partner_count > 0 and current_variant != blank -%}
+  {{ 'clyps-bundle-pdp.css' | asset_url | stylesheet_tag }}
+  <clyps-set-bundle
+    class="cbp csb x-block-clyps-set-bundle mb-4 md:mb-6 w-full block"
+    {{ block.shopify_attributes }}
+    data-discount="{{ discount }}"
+    data-money-format="{{ money_format | escape }}"
+    data-cart-url="{{ routes.cart_url }}"
+    data-cart-add-url="{{ routes.cart_add_url }}"
+    data-text-added="{{ 'sections.clyps_bundle_builder.added' | t | escape }}"
+    data-text-error="{{ 'sections.clyps_bundle_builder.error' | t | escape }}"
+  >
+    <fieldset class="cbp__options">
+      <legend class="cbp-sr">{{ 'sections.clyps_bundle_pdp.legend' | t }}</legend>
+
+      <div class="cbp-opt{% unless preselect %} is-selected{% endunless %}" data-csb-opt="single">
+        <label class="cbp-opt__head">
+          <input type="radio" class="cbp-radio" name="{{ uid }}-mode" value="single"{% unless preselect %} checked{% endunless %}>
+          <span class="cbp-opt__text">
+            <span class="cbp-opt__title">{{ block.settings.single_label | escape }}</span>
+          </span>
+          <span class="cbp-opt__price">
+            <span class="cbp-price__total" data-csb-single-price>{{ current_variant.price | money }}</span>
+          </span>
+        </label>
+      </div>
+
+      {%- assign shown = 0 -%}
+      {%- for i in (1..2) -%}
+        {%- liquid
+          assign key = 'product_' | append: i
+          assign partner = block.settings[key]
+          if partner == blank or partner.available == false or partner.id == product.id
+            continue
+          endif
+          assign shown = shown | plus: 1
+          assign partner_variant = partner.selected_or_first_available_variant
+          for v in partner.variants
+            if v.available and v.title == current_variant.title
+              assign partner_variant = v
+              break
+            endif
+          endfor
+          assign set_total = current_variant.price | plus: partner_variant.price
+          assign set_price = set_total | times: discount | divided_by: 100.0 | round
+          assign set_price = set_total | minus: set_price
+          assign is_selected = false
+          if preselect and shown == 1
+            assign is_selected = true
+          endif
+          assign set_title = block.settings.set_title | replace: '[product]', partner.title | escape
+          assign opt_id = uid | append: '-set-' | append: shown
+        -%}
+        <div class="cbp-opt cbp-opt--bundle{% if is_selected %} is-selected{% endif %}" data-csb-opt="set-{{ shown }}" data-csb-set>
+          {%- if shown == 1 and block.settings.badge != blank -%}
+            <span class="cbp-opt__badge" id="{{ opt_id }}-badge">{{ block.settings.badge | escape }}</span>
+          {%- endif -%}
+          <label class="cbp-opt__head">
+            <input type="radio" class="cbp-radio" name="{{ uid }}-mode" value="set-{{ shown }}"{% if is_selected %} checked{% endif %} aria-describedby="{{ opt_id }}-note">
+            <span class="cbp-opt__text">
+              <span class="cbp-opt__title">{{ set_title }}</span>
+              <span class="cbp-opt__sub" id="{{ opt_id }}-note">
+                {{- product.title | escape }} + {{ partner.title | escape -}}
+              </span>
+            </span>
+            <span class="cbp-opt__price">
+              <span class="cbp-sr">{{ 'sections.clyps_bundle_builder.set_price' | t }}</span>
+              <span class="cbp-price__total" data-csb-total>{{ set_price | money }}</span>
+              {%- if discount > 0 -%}
+                <span class="cbp-sr">{{ 'sections.clyps_bundle_builder.regular_price' | t }}</span>
+                <s class="cbp-price__compare" data-csb-compare>{{ set_total | money }}</s>
+              {%- endif -%}
+            </span>
+          </label>
+
+          <div class="cbp-body" data-csb-body{% unless is_selected %} hidden{% endunless %}>
+            <ol class="cbp-items" role="list">
+              {%- render 'clyps-set-bundle-item', item_product: product, selected: current_variant, uid: opt_id, index: 1 -%}
+              {%- render 'clyps-set-bundle-item', item_product: partner, selected: partner_variant, uid: opt_id, index: 2 -%}
+            </ol>
+            {%- if discount > 0 -%}
+              <p class="cbp-saving" data-csb-saving>{{ block.settings.saving_text | replace: '[percent]', discount | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </fieldset>
+
+    <div class="cbp-actions" data-csb-actions{% unless preselect %} hidden{% endunless %}>
+      <button type="button" class="cbp-add button button-solid leading-none w-full pt-3 pb-3 md:pt-3.5 md:pb-3.5" data-csb-add>
+        <span class="button-text">{{ block.settings.add_label | escape }}</span>
+      </button>
+      <p class="cbp-msg" data-csb-msg role="status" aria-live="polite"></p>
+    </div>
+  </clyps-set-bundle>
+  <script src="{{ 'clyps-set-bundle.js' | asset_url }}" defer></script>
+{%- elsif request.design_mode -%}
+  <p class="cbp-editor-note mb-4 md:mb-6 w-full" {{ block.shopify_attributes }}>{{ 'sections.clyps_set_bundle.editor_note' | t }}</p>
+{%- endif -%}

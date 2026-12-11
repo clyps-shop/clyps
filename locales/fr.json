@@ -163,7 +163,7 @@
     "product_title": "Exemple de titre de produit",
     "collection_title": "Le nom de votre collection"
   },
-  "products": {
+  "products": {"clyps_ai_label":{"text": "AI", "aria_label": "AI-generated image"},
     "product": {"clyps_siblings":{"label":"Size","sold_out":"sold out"},
       "option_name": "Nom de l'option",
       "description_default": "Cette zone est utilisée pour décrire les détails de votre produit. Expliquez aux clients l'aspect, le toucher et le style de votre produit. Ajoutez des détails sur la couleur, les matériaux utilisés, la taille et le lieu de fabrication.",

@@ -163,7 +163,7 @@
     "product_title": "Esimerkkituotteen nimi",
     "collection_title": "Kokoelmasi nimi"
   },
-  "products": {
+  "products": {"clyps_ai_label":{"text": "AI", "aria_label": "AI-generated image"},
     "product": {"clyps_siblings":{"label":"Size","sold_out":"sold out"},
       "option_name": "Vaihtoehdon nimi",
       "description_default": "Tätä aluetta käytetään tuotteesi yksityiskohtien kuvaamiseen. Kerro asiakkaille tuotteesi ulkonäöstä, tuntumasta ja tyylistä. Lisää tietoja väristä, käytetyistä materiaaleista, mitoista ja valmistuspaikasta.",

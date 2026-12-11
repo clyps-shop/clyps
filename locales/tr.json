@@ -163,7 +163,7 @@
     "product_title": "Örnek ürün başlığı",
     "collection_title": "Koleksiyonunuzun adı"
   },
-  "products": {
+  "products": {"clyps_ai_label":{"text": "AI", "aria_label": "AI-generated image"},
     "product": {"clyps_siblings":{"label":"Size","sold_out":"sold out"},
       "option_name": "Seçenek adı",
       "description_default": "Bu alan, ürününüzün ayrıntılarını açıklamak için kullanılır. Müşterilere ürününüzün görünümü, hissi ve stili hakkında bilgi verin. Renk, kullanılan malzemeler, boyutlandırma ve nerede üretildiği hakkında ayrıntılar ekleyin.",

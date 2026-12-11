@@ -217,6 +217,9 @@
           {% endif %}
           {% assign show_thumbnail_mobile = false %}
         {% endif %}
+        {%- if product.metafields.custom.clyps_ai_images != blank -%}
+          {{ 'clyps-ai-image-label.css' | asset_url | stylesheet_tag }}
+        {%- endif -%}
         {%- render 'media-gallery',
           product: product,
           enable_sticky_image: enable_sticky_image,

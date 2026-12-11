@@ -163,7 +163,7 @@
     "product_title": "Beispiel für einen Produkttitel",
     "collection_title": "Der Name Ihrer Sammlung"
   },
-  "products": {
+  "products": {"clyps_ai_label":{"text": "AI", "aria_label": "KI-generiertes Bild"},
     "product": {
       "clyps_siblings": {
         "label": "Größe",

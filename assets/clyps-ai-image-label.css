@@ -1,0 +1,33 @@
+/* clyps AI Image Label – snippets/clyps-ai-image-label.liquid */
+.clyps-ai-label {
+  position: absolute;
+  top: .625rem;
+  right: .625rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .38);
+  color: #fff;
+  font-size: .625rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .clyps-ai-label {
+    background: rgba(255, 255, 255, .14);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    backdrop-filter: blur(8px) saturate(140%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+    text-shadow: 0 0 4px rgba(0, 0, 0, .35);
+  }
+}
+@media (min-width: 768px) {
+  .clyps-ai-label { top: .875rem; right: .875rem; width: 2rem; height: 2rem; font-size: .6875rem; }
+}

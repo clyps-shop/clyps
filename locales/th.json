@@ -163,7 +163,7 @@
     "product_title": "ชื่อสินค้าตัวอย่าง",
     "collection_title": "ชื่อคอลเลกชันของคุณ"
   },
-  "products": {
+  "products": {"clyps_ai_label":{"text": "AI", "aria_label": "AI-generated image"},
     "product": {"clyps_siblings":{"label":"Size","sold_out":"sold out"},
       "option_name": "ชื่อตัวเลือก",
       "description_default": "พื้นที่นี้ใช้สำหรับอธิบายรายละเอียดสินค้าของคุณ บอกลูกค้าเกี่ยวกับรูปลักษณ์ ความรู้สึก และสไตล์ของสินค้าของคุณ เพิ่มรายละเอียดเกี่ยวกับสี วัสดุที่ใช้ ขนาด และสถานที่ผลิต",

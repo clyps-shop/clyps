@@ -414,6 +414,7 @@
               "name": "t:sections.clyps_story_bubbles.blocks.slide.name",
               "settings": {
                 "image": "shopify://shop_images/nova-kette4.png",
+                "video": "shopify://files/videos/IMG_7539.mov",
                 "products": [
                   "nova-kette"
                 ],
@@ -611,6 +612,7 @@
         "heading": "",
         "show_on_desktop": false,
         "slide_duration": 7,
+        "wishlist_page": "",
         "bubble_size": 72,
         "ring_style": "custom",
         "ring_color_1": "#cecece",

@@ -216,7 +216,7 @@
           "type": "complementary",
           "settings": {
             "heading": "Passt gut dazu:",
-            "show_tab": false,
+            "show_tab": true,
             "show_background": false,
             "show_border": true,
             "max_product_show": 3,
